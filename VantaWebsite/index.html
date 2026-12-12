@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanta Client - A Minecraft client built to feel different</title>
+<meta name="description" content="Vanta Client is a clean, fast Minecraft client with built-in mods, shaders, cosmetics and a server browser.">
+<meta name="theme-color" content="#09090e">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-core">
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <img src="logo.png" alt="">
+  </div>
+  <div class="ld-bar"><i id="ldFill"></i></div>
+  <div class="ld-txt"><span id="ldLabel">Loading</span><span id="ldPct">0%</span></div>
+</div>
+
+<canvas id="fx"></canvas>
+<div class="orb o1"></div><div class="orb o2"></div>
+
+<header id="top">
+  <a class="brand" href="#/"><span class="mark"></span><b>VANTA</b></a>
+  <nav id="nav">
+    <a href="#/" data-p="home">Home</a>
+    <a href="#/features" data-p="features">Features</a>
+    <a href="#/download" data-p="download">Download</a>
+    <a href="#/faq" data-p="faq">FAQ</a>
+    <a href="#/terms" data-p="terms">Terms</a>
+    <a href="#/privacy" data-p="privacy">Privacy</a>
+  </nav>
+  <span class="status"><i></i>In development</span>
+  <button id="burger" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="page" data-page="home">
+  <div class="hero">
+    <div class="hero-copy">
+      <span class="pill"><i></i>In development</span>
+      <h1>Minecraft, minus the clutter.</h1>
+      <p class="lead">Vanta is a launcher and client in one window. Pick a version, install mods and shaders from Modrinth, and jump in.</p>
+      <div class="cta">
+        <a class="btn" href="#/download">Download</a>
+        <a class="btn ghost" href="#/features">Everything it does</a>
+      </div>
+      <div class="cd" id="cd">
+        <span class="cdl">Releases in</span>
+        <b><span id="cdD">00</span><small>d</small></b><b><span id="cdH">00</span><small>h</small></b><b><span id="cdM">00</span><small>m</small></b><b><span id="cdS">00</span><small>s</small></b>
+      </div>
+      <p class="muted" id="cdNote"></p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="frame" id="frame">
+        <img class="on" src="shot-home.png" alt="Vanta home screen">
+        <img src="shot-mods.png" alt="Mod library">
+        <img src="shot-shaders.png" alt="Shader library">
+        <img src="shot-settings.png" alt="Settings">
+      </div>
+      <div class="tabs" id="tabs"><button class="on">Home</button><button>Mods</button><button>Shaders</button><button>Settings</button></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="txt"><h2>Mods that install themselves</h2>
+      <p>Search Modrinth without leaving the client. Vanta sets up Fabric, downloads the mod and every required dependency, and checks each file before saving it.</p>
+      <ul class="tick"><li>Separate folder for every Minecraft version</li><li>Import your own .jar files</li><li>Remove anything in one click</li></ul></div>
+    <figure class="shot"><img src="shot-mods.png" alt="Mod library" loading="lazy"></figure>
+  </div>
+
+  <div class="row flip">
+    <div class="txt"><h2>Shaders without the setup</h2>
+      <p>Choose a pack and Vanta installs Iris and Sodium for you. Press Use and it is active the next time you launch.</p>
+      <ul class="tick"><li>Complementary, BSL, Photon, Solas and more</li><li>Live download counts and previews</li><li>Works with the version you picked</li></ul></div>
+    <figure class="shot"><img src="shot-shaders.png" alt="Shader library" loading="lazy"></figure>
+  </div>
+
+  <div class="row">
+    <div class="txt"><h2>Yours to tune</h2>
+      <p>Five accent colours, glow strength, camera sway, transparency and a frame rate limit. The client is light on your PC and looks the way you want.</p>
+      <ul class="tick"><li>Violet, Ice, Emerald, Rose or Silver</li><li>Always on top and remembered window position</li><li>30, 60 or 120 FPS</li></ul></div>
+    <figure class="shot"><img src="shot-settings.png" alt="Settings" loading="lazy"></figure>
+  </div>
+
+  <div class="closer">
+    <img src="logo.png" alt="">
+    <h2>Ready when you are.</h2>
+    <a class="btn" href="#/download">Get Vanta Client</a>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="page" data-page="features">
+  <h1>Features</h1>
+  <p class="lead left">Everything lives in one window with the same dark, glowing style you see on this site.</p>
+  <div class="grid2">
+    <div class="panel card"><h3>Mod and shader library</h3><p>Search Modrinth, install with required dependencies, import your own files and remove anything in a click. Each Minecraft version has its own separate folder.</p></div>
+    <div class="panel card"><h3>Any release version</h3><p>The version list loads from Mojang. Pick a version and a memory amount on the Home page, then launch.</p></div>
+    <div class="panel card"><h3>Cosmetics</h3><p>Capes, wings and hats. Your picks are saved today and the in-game part is coming soon.</p></div>
+    <div class="panel card"><h3>Live console</h3><p>Game output appears in the client with names, paths, IPs and tokens hidden automatically.</p></div>
+    <div class="panel card"><h3>Updates and release timer</h3><p>Read dev updates as they are posted and watch the countdown to the next release.</p></div>
+    <div class="panel card"><h3>Made to be customised</h3><p>Five accent colours, glow strength, camera sway, transparency, frame rate limit and always on top.</p></div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="page" data-page="download">
+  <h1>Download</h1>
+  <p class="lead left">Vanta Client is in development. This is an early build, and a sign-in will be requested in a future update.</p>
+  <div class="panel dl">
+    <div>
+      <h3>Windows</h3>
+      <p class="muted">Windows 10 or newer, 64-bit. Version <span id="verTxt">0.1.0</span>.</p>
+    </div>
+    <a class="btn" id="dlBtn" href="VantaClient.exe" download="VantaClient.exe">Download for Windows</a>
+  </div>
+  <div class="grid2">
+    <div class="panel card"><h3>Requirements</h3>
+      <ul><li>Minecraft Java Edition with the official launcher</li><li>Java is handled by the launcher</li><li>4 GB RAM or more recommended</li><li>Internet connection for mods and updates</li><li>A sign-in will be required in a future update</li></ul></div>
+    <div class="panel card"><h3>Install in 3 steps</h3>
+      <ol><li>Download and run VantaClient.exe. If Windows shows a warning, choose More info, then Run anyway.</li><li>Open Vanta and press Launch Game.</li><li>Choose "Vanta release" in the Minecraft Launcher and press Play.</li></ol></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="page" data-page="faq">
+  <h1>FAQ</h1>
+  <div class="faq">
+    <details class="panel"><summary>Is Vanta Client free?</summary><p>Yes. Vanta Client is free to download and use.</p></details>
+    <details class="panel"><summary>Do I need to own Minecraft?</summary><p>Yes. You need Minecraft Java Edition and the official launcher. Vanta does not replace your Minecraft account or bypass ownership.</p></details>
+    <details class="panel"><summary>Is it safe?</summary><p>Vanta adds its own profile to the official launcher and keeps its game files in a separate folder. Your original launcher profiles are backed up the first time it runs.</p></details>
+    <details class="panel"><summary>Will I get banned on servers?</summary><p>Each server has its own rules. Check the rules of any server before using mods or shaders on it.</p></details>
+    <details class="panel"><summary>When does it release?</summary><p>See the countdown on the Home page. If the date changes, the client and this site will show it.</p></details>
+    <details class="panel"><summary>How do I report a bug?</summary><p>Contact us using the links in the footer and include your Vanta version and what happened.</p></details>
+  </div>
+</section>
+
+<!-- TERMS -->
+<section class="page" data-page="terms">
+  <h1>Terms of Service</h1>
+  <p class="muted">Last updated: <span class="year"></span></p>
+  <div class="panel legal">
+    <h3>1. Acceptance</h3><p>By downloading or using Vanta Client you agree to these terms. If you do not agree, do not use it.</p>
+    <h3>2. Not affiliated with Mojang</h3><p>Vanta Client is an independent project. It is not made by, endorsed by or affiliated with Mojang Studios, Microsoft or Minecraft. Minecraft is a trademark of Mojang Studios.</p>
+    <h3>3. License</h3><p>You may use Vanta Client for personal, non-commercial purposes. You may not resell it, redistribute modified copies, or claim it as your own.</p>
+    <h3>4. Your responsibility</h3><p>You are responsible for following the rules of any server you join and the Minecraft EULA. We are not responsible for bans or penalties from third parties.</p>
+    <h3>5. Third-party content</h3><p>Mods and shaders come from Modrinth and their authors. Each has its own license and we do not control it.</p>
+    <h3>6. No warranty</h3><p>Vanta Client is provided "as is" while in development. We do not guarantee it will be error free or always available, and we are not liable for damages from its use.</p>
+    <h3>7. Accounts</h3><p>Vanta Client may require you to sign in with an account in a future update. If so, you must give accurate information and keep your login secure.</p>
+    <h3>8. Changes</h3><p>We may update the client, the website and these terms at any time. Continued use means you accept the changes.</p>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="page" data-page="privacy">
+  <h1>Privacy Policy</h1>
+  <p class="muted">Last updated: <span class="year"></span></p>
+  <div class="panel legal">
+    <h3>What we collect</h3><p>Vanta does not ask you to sign in right now, but we plan to request a sign-in in a future update. When that happens we will update this policy to explain what account information we collect and why. The client contacts our update server to fetch updates, announcements and the release time.</p>
+    <h3>What stays on your PC</h3><p>Your settings, picks and installed files are stored locally on your computer.</p>
+    <h3>Console redaction</h3><p>The in-client console hides usernames, file paths, IP addresses, emails, IDs and tokens before showing lines.</p>
+    <h3>Third parties</h3><p>The client talks to Modrinth, Mojang and Fabric services to list and download content. Their privacy policies apply to those requests.</p>
+    <h3>Contact</h3><p>For questions about privacy, use the contact links in the footer.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div><span class="mark"></span><b>VANTA CLIENT</b><span class="muted">Not affiliated with Mojang or Microsoft.</span></div>
+  <div class="flinks"><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a><a href="#/faq">FAQ</a><a href="#" data-soon>Discord</a></div>
+</footer>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
