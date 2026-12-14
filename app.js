@@ -7,10 +7,12 @@ const VERSION      = "0.1.0";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const PAGES = ["home", "features", "download", "faq", "terms", "privacy"];
+const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* toast */
 function toast(msg) {
-  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  const t = $("#toast"); if (!t) return;
+  t.textContent = msg; t.classList.add("on");
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2600);
 }
 
@@ -21,7 +23,7 @@ function toast(msg) {
   const fill = $("#ldFill"), pct = $("#ldPct"), lab = $("#ldLabel");
   let seen = false;
   try { seen = !!sessionStorage.getItem("vanta_seen"); } catch (e) {}
-  const dur = seen ? 500 : 2400;
+  const dur = REDUCED ? 200 : (seen ? 450 : 1300);
   document.body.classList.add("lock");
   const t0 = Date.now();
   let done = false;
@@ -29,8 +31,7 @@ function toast(msg) {
     if (done) return; done = true;
     L.classList.add("out"); document.body.classList.remove("lock");
     try { sessionStorage.setItem("vanta_seen", "1"); } catch (e) {}
-    setTimeout(() => L.remove(), 900);
-    try { reveal(); } catch (e) {}
+    setTimeout(() => { if (L.parentNode) L.parentNode.removeChild(L); }, 60);
   }
   function step() {
     const k = Math.min(1, (Date.now() - t0) / dur), e = k * k * (3 - 2 * k);
@@ -42,47 +43,61 @@ function toast(msg) {
   setTimeout(finish, dur + 1500);   // safety net: the loader can never get stuck
 })();
 
+/* ---------- mobile nav ---------- */
+const burger = $("#burger"), nav = $("#nav");
+function setNav(open) {
+  nav.classList.toggle("open", open);
+  if (burger) burger.setAttribute("aria-expanded", open ? "true" : "false");
+}
+if (burger) burger.onclick = () => setNav(!nav.classList.contains("open"));
+$$("#nav a").forEach(a => a.addEventListener("click", () => setNav(false)));
+addEventListener("keydown", e => { if (e.key === "Escape") setNav(false); });
+
+/* ---------- legal table of contents ---------- */
+function buildTocs() {
+  $$(".legal-layout").forEach((layout, pi) => {
+    const legal = $(".legal", layout), links = $(".toc-links", layout);
+    if (!legal || !links) return;
+    links.innerHTML = "";
+    $$("h3", legal).forEach((h, i) => {
+      const id = "legal-" + pi + "-" + i;
+      h.id = id;
+      const a = document.createElement("a");
+      a.href = "#" + id;
+      a.textContent = h.textContent;
+      a.dataset.target = id;
+      a.addEventListener("click", e => {
+        e.preventDefault();
+        h.scrollIntoView({ behavior: "auto", block: "start" });
+      });
+      links.appendChild(a);
+    });
+  });
+}
+function activeTocLink() {
+  const page = $(".page.show");
+  if (!page || !page.dataset.page.match(/terms|privacy/)) return;
+  const heads = $$(".page.show .legal h3");
+  const links = $$(".page.show .toc-links a");
+  if (!heads.length) return;
+  let current = heads[0].id;
+  for (const h of heads) { if (h.getBoundingClientRect().top <= 130) current = h.id; }
+  links.forEach(a => a.classList.toggle("on", a.dataset.target === current));
+}
+buildTocs();
+
 /* ---------- router ---------- */
 function route() {
   let p = (location.hash.replace(/^#\/?/, "") || "home").split("/")[0];
   if (!PAGES.includes(p)) p = "home";
   $$(".page").forEach(s => s.classList.toggle("show", s.dataset.page === p));
   $$("#nav a").forEach(a => a.classList.toggle("on", a.dataset.p === p));
-  $("#nav").classList.remove("open");
+  setNav(false);
   document.title = (p === "home" ? "Vanta Client" : p[0].toUpperCase() + p.slice(1) + " - Vanta Client");
   window.scrollTo({ top: 0, behavior: "instant" });
-  reveal();
-  if (p === "home") countUp();
+  activeTocLink();
 }
 addEventListener("hashchange", route);
-$("#burger").onclick = () => $("#nav").classList.toggle("open");
-
-/* ---------- scroll reveal ---------- */
-const io = ("IntersectionObserver" in window)
-  ? new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }), { threshold: .12 })
-  : { observe: el => el.classList.add("in"), unobserve() {} };
-function reveal() {
-  $$(".page.show .panel, .page.show h1, .page.show .row .txt, .page.show .row .shot, .page.show .closer").forEach((el, i) => {
-    if (el.classList.contains("in")) return;
-    el.classList.add("rv"); el.style.transitionDelay = Math.min(i * 60, 360) + "ms"; io.observe(el);
-  });
-}
-
-/* ---------- stats count-up ---------- */
-let counted = false;
-function countUp() {
-  if (counted) return; counted = true;
-  $$("[data-n]").forEach(el => {
-    const to = +el.dataset.n, t0 = performance.now();
-    (function s(n) {
-      const k = Math.min(1, (n - t0) / 1400);
-      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(s);
-    })(t0);
-  });
-}
 
 /* ---------- countdown ---------- */
 function tickCD() {
@@ -91,15 +106,15 @@ function tickCD() {
   if (isNaN(rem)) return;
   const t = Math.max(0, Math.floor(rem / 1000));
   const v = [Math.floor(t / 86400), Math.floor(t % 86400 / 3600), Math.floor(t % 3600 / 60), t % 60];
-  ["D", "H", "M", "S"].forEach((k, i) => $("#cd" + k).textContent = String(v[i]).padStart(2, "0"));
-  note.textContent = rem <= 0 ? "The release time has arrived." :
+  ["D", "H", "M", "S"].forEach((k, i) => { const el = $("#cd" + k); if (el) el.textContent = String(v[i]).padStart(2, "0"); });
+  if (note) note.textContent = rem <= 0 ? "The release time has arrived." :
     "Releases " + new Date(RELEASE_DATE).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) + " (your time)";
   updateDl();
 }
 setInterval(tickCD, 1000); tickCD();
 
 /* ---------- download button (locked until release) ---------- */
-$("#verTxt").textContent = VERSION;
+const verTxt = $("#verTxt"); if (verTxt) verTxt.textContent = VERSION;
 function isReleased() { return Date.now() >= new Date(RELEASE_DATE).getTime(); }
 function updateDl() {
   const dl = $("#dlBtn"); if (!dl) return;
@@ -117,7 +132,8 @@ function updateDl() {
     dl.textContent = "Locked - unlocks in " + Math.floor(t / 86400) + "d " + p(Math.floor(t % 86400 / 3600)) + "h " + p(Math.floor(t % 3600 / 60)) + "m " + p(t % 60) + "s";
   }
 }
-$("#dlBtn").addEventListener("click", e => {
+const dlBtn = $("#dlBtn");
+if (dlBtn) dlBtn.addEventListener("click", e => {
   if (!isReleased()) { e.preventDefault(); toast("Not released yet. The download unlocks when the timer hits zero."); }
   else toast("Your download is starting...");
 });
@@ -125,41 +141,47 @@ updateDl();
 $$("[data-soon]").forEach(a => a.onclick = e => { e.preventDefault(); toast("Link coming soon."); });
 $$(".year").forEach(y => y.textContent = new Date().toLocaleDateString([], { year: "numeric", month: "long" }));
 
-/* ---------- background particles + mouse sway ---------- */
-(function fx() { try {
-  const c = $("#fx"), g = c.getContext("2d"); let W, H, mx = 0, my = 0, sx = 0, sy = 0;
-  const N = 60, ps = Array.from({ length: N }, (_, i) => ({ x: Math.random(), y: Math.random(), s: .3 + Math.random(), a: .1 + Math.random() * .4, d: 6 + Math.random() * 16 }));
-  const size = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
-  size(); addEventListener("resize", size);
-  addEventListener("mousemove", e => { mx = e.clientX / W - .5; my = e.clientY / H - .5; });
-  const orbs = $$(".orb");
-  (function loop(t) {
-    sx += (mx - sx) * .06; sy += (my - sy) * .06;
-    g.clearRect(0, 0, W, H);
-    ps.forEach(p => {
-      const y = H - ((p.y * H + t / 1000 * p.d) % H);
-      g.fillStyle = `rgba(255,255,255,${p.a})`;
-      g.beginPath(); g.arc(p.x * W - sx * 20 * p.s * 4, y, p.s * 1.3, 0, 7); g.fill();
-    });
-    orbs.forEach((o, i) => o.style.transform = `translate(${-sx * 60 * (i + 1)}px,${-sy * 60 * (i + 1)}px)`);
-    requestAnimationFrame(loop);
-  })(0);
-  } catch (e) { console.warn("fx disabled", e); }
+/* ---------- twinkling background stars ---------- */
+(function stars() {
+  const host = $(".bg-stars");
+  if (!host || REDUCED) return;
+  let seed = 20261219;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const count = innerWidth < 700 ? 26 : 56;
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement("i");
+    const r = rnd();
+    s.style.left = (rnd() * 100).toFixed(2) + "%";
+    s.style.top = (rnd() * 100).toFixed(2) + "%";
+    if (r < 0.2) s.classList.add("acc");
+    if (r > 0.8) s.classList.add("big");
+    s.style.setProperty("--d", (2.4 + rnd() * 3.8).toFixed(2) + "s");
+    s.style.setProperty("--dl", (-rnd() * 6).toFixed(2) + "s");
+    host.appendChild(s);
+  }
 })();
 
-/* ---------- hero screenshots: tabs, auto-rotate, tilt ---------- */
+/* ---------- hero screenshots: tabs ---------- */
 (function stage() { try {
   const st = $("#stage"), fr = $("#frame"), imgs = $$("img", fr), tabs = $$("#tabs button");
-  let i = 0, hold = false;
-  const show = n => { i = n; imgs.forEach((m, k) => m.classList.toggle("on", k === n)); tabs.forEach((b, k) => b.classList.toggle("on", k === n)); };
-  tabs.forEach((b, k) => b.onclick = () => { show(k); hold = true; setTimeout(() => hold = false, 9000); });
-  setInterval(() => { if (!hold) show((i + 1) % imgs.length); }, 4500);
-  st.addEventListener("mousemove", e => {
-    const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    fr.style.setProperty("--ry", (-6 + x * 8) + "deg"); fr.style.setProperty("--rx", (3 - y * 7) + "deg");
-  });
-  st.addEventListener("mouseleave", () => { fr.style.removeProperty("--ry"); fr.style.removeProperty("--rx"); });
+  const label = $("#stageLabel");
+  const names = ["home", "mods", "shaders", "settings"];
+  if (!st || !fr) return;
+  const show = n => {
+    imgs.forEach((m, k) => m.classList.toggle("on", k === n));
+    tabs.forEach((b, k) => b.classList.toggle("on", k === n));
+    if (label) label.textContent = names[n] || names[0];
+  };
+  tabs.forEach((b, k) => b.onclick = () => show(k));
+  show(0);
   } catch (e) { console.warn("stage disabled", e); }
 })();
+
+/* ---------- toc scroll spy ---------- */
+let tocTick = false;
+addEventListener("scroll", () => {
+  if (tocTick) return; tocTick = true;
+  requestAnimationFrame(() => { tocTick = false; activeTocLink(); });
+}, { passive: true });
 
 route();
