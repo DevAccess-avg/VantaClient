@@ -3,19 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vanta Client - A Minecraft client built to feel different</title>
-<meta name="description" content="Vanta Client is a clean, fast Minecraft client with built-in mods, shaders, cosmetics and a server browser.">
-<meta name="theme-color" content="#06060a">
+<title>Orca Client - A Minecraft client built to feel different</title>
+<meta name="description" content="Orca Client is a clean, fast Minecraft client with direct launching, built-in mods, shaders, a server browser and PC scan.">
+<meta name="theme-color" content="#050812">
 <link rel="icon" type="image/png" href="mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=14">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="bg-pattern" aria-hidden="true"></div>
-<div class="bg-stars" aria-hidden="true"></div>
+<div class="scene" aria-hidden="true">
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="aurora a3"></div>
+  <div class="bg-stars"></div>
+  <svg class="ridges" viewBox="0 0 1600 520" preserveAspectRatio="none" focusable="false">
+    <path class="far" d="M0 520 L0 260 H40 V280 H80 V268 H120 V272 H160 V288 H200 V264 H240 V280 H280 V288 H320 V272 H360 V296 H400 V260 H440 V260 H480 V280 H520 V272 H560 V268 H600 V288 H640 V256 H680 V268 H720 V272 H760 V252 H800 V272 H840 V284 H880 V272 H920 V284 H960 V272 H1000 V264 H1040 V296 H1080 V268 H1120 V276 H1160 V284 H1200 V264 H1240 V276 H1280 V280 H1320 V260 H1360 V276 H1400 V264 H1440 V248 H1480 V280 H1520 V280 H1560 V280 H1600 V280 H1600 V520 Z"/>
+    <path class="mid" d="M0 520 L0 356 H64 V336 H128 V356 H192 V372 H256 V368 H320 V364 H384 V336 H448 V336 H512 V364 H576 V368 H640 V368 H704 V352 H768 V328 H832 V340 H896 V360 H960 V356 H1024 V364 H1088 V348 H1152 V336 H1216 V360 H1280 V364 H1344 V356 H1408 V364 H1472 V340 H1536 V348 H1600 V368 H1600 V520 Z"/>
+    <path class="near" d="M0 520 L0 428 H96 V416 H192 V420 H288 V440 H384 V432 H480 V436 H576 V428 H672 V420 H768 V432 H864 V428 H960 V432 H1056 V432 H1152 V420 H1248 V420 H1344 V436 H1440 V428 H1536 V432 H1600 V520 Z"/>
+  </svg>
+  <div class="fog"></div>
+</div>
 
 <!-- loader -->
 <div id="loader" aria-hidden="true">
@@ -37,7 +49,7 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
   <div class="head-in">
     <a class="brand" href="#/">
       <span class="mark"><img src="mark.png" alt=""></span>
-      <span class="brand-txt"><b>VANTA</b><small class="mono">CLIENT</small></span>
+      <span class="brand-txt"><b>ORCA</b><small class="mono">CLIENT</small></span>
     </a>
     <nav id="nav" aria-label="Main">
       <a href="#/" data-p="home">Home</a>
@@ -48,21 +60,21 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
       <a href="#/privacy" data-p="privacy">Privacy</a>
     </nav>
     <div class="head-right">
-      <a class="btn sm head-cta" href="#/download">Get Vanta</a>
+      <a class="btn sm head-cta" href="#/download">Get Orca</a>
       <button id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <!-- HOME -->
 <section class="page" data-page="home">
   <div class="hero">
     <div class="hero-copy">
-      <h1>Minecraft,<br>minus the clutter.</h1>
-      <p class="lead">Vanta is a launcher and client in one window. Pick a version, install mods and shaders from Modrinth, and jump in.</p>
-      <p class="hero-note">In development — early Windows build.</p>
+      <p class="kicker mono"><span>Minecraft Java launcher</span><i></i><span>Windows</span></p>
+      <h1>Minecraft,<br>minus the <em>clutter.</em></h1>
+      <p class="lead">Orca is a launcher and client in one window. Pick a version, install mods and shaders from Modrinth, and jump straight in — the official launcher is not needed.</p>
       <div class="cta">
         <a class="btn" href="#/download">Download
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -73,27 +85,33 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
           Join Discord
         </a>
       </div>
-      <div class="cd-wrap">
-        <div class="cd-head"><span>Next release</span><span>v0.1.0</span></div>
-        <div class="cd" id="cd">
-          <div class="cd-cell"><b><span id="cdD">00</span></b><small class="mono">Days</small></div>
-          <div class="cd-cell"><b><span id="cdH">00</span></b><small class="mono">Hours</small></div>
-          <div class="cd-cell"><b><span id="cdM">00</span></b><small class="mono">Min</small></div>
-          <div class="cd-cell"><b><span id="cdS">00</span></b><small class="mono">Sec</small></div>
-        </div>
-        <p class="muted cd-note" id="cdNote"></p>
-      </div>
     </div>
+    <aside class="hero-meta" aria-label="Release information">
+      <div class="release-head"><span class="label">Next release</span><span class="ver">v0.1.0</span></div>
+      <div class="cd" id="cd">
+        <div class="cd-cell"><b><span id="cdD">00</span></b><small>Days</small></div>
+        <div class="cd-cell"><b><span id="cdH">00</span></b><small>Hours</small></div>
+        <div class="cd-cell"><b><span id="cdM">00</span></b><small>Min</small></div>
+        <div class="cd-cell"><b><span id="cdS">00</span></b><small>Sec</small></div>
+      </div>
+      <p class="cd-note" id="cdNote"></p>
+      <ul class="spec">
+        <li><span>Version</span><b>0.1.0 · early build</b></li>
+        <li><span>Platform</span><b>Windows 10+ · 64-bit</b></li>
+        <li><span>Sign-in</span><b>Optional</b></li>
+        <li><span>Launch</span><b>Direct · no official launcher</b></li>
+      </ul>
+    </aside>
     <div class="stage" id="stage">
-      <div class="stage-glow" aria-hidden="true"></div>
       <div class="frame" id="frame">
         <div class="frame-chrome">
-          <span class="dots"><i></i><i></i><i></i></span>
-          <span class="frame-url mono"><span class="frame-tag">vanta.client</span><span class="frame-sep">/</span><span id="stageLabel">home</span></span>
-          <span class="frame-live mono"><i></i>live</span>
+          <span class="win-mark"><img src="mark.png" alt=""></span>
+          <span class="win-title">Orca Client</span>
+          <span class="win-sub mono"><span class="win-slash">/</span><span id="stageLabel">home</span></span>
+          <span class="win-ctrls" aria-hidden="true"><i class="mn"></i><i class="mx"></i><i class="cl"></i></span>
         </div>
         <div class="frame-body">
-          <img class="on" src="shot-home.png" alt="Vanta home screen">
+          <img class="on" src="shot-home.png" alt="Orca home screen">
           <img src="shot-mods.png" alt="Mod library">
           <img src="shot-shaders.png" alt="Shader library">
           <img src="shot-settings.png" alt="Settings">
@@ -110,7 +128,7 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
 
   <div class="marquee">
     <div class="marquee-track">
-      <span>Fabric ready</span><i></i><span>Modrinth library</span><i></i><span>Iris + Sodium</span><i></i><span>Any release version</span><i></i><span>Redacted console</span><i></i><span>5 accent themes</span><i></i><span>30 / 60 / 120 FPS</span><i></i><span>Cosmetics</span>
+      <span>Direct launch</span><i></i><span>Fabric ready</span><i></i><span>Modrinth library</span><i></i><span>Iris + Sodium</span><i></i><span>Any release version</span><i></i><span>Server browser</span><i></i><span>PC scan</span><i></i><span>Level rewards</span><i></i><span>Redacted console</span><i></i><span>7 accent themes</span>
     </div>
   </div>
 
@@ -118,7 +136,7 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
   <article class="feat">
     <div class="feat-txt">
       <h2>Mods that install themselves</h2>
-      <p>Search Modrinth without leaving the client. Vanta sets up Fabric, downloads the mod and every required dependency, and checks each file before saving it.</p>
+      <p>Search Modrinth without leaving the client. Orca sets up Fabric, downloads the mod and every required dependency, and checks each file before saving it.</p>
       <ul class="tick">
         <li>Separate folder for every Minecraft version</li>
         <li>Import your own .jar files</li>
@@ -126,7 +144,7 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
       </ul>
     </div>
     <figure class="shot">
-      <div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span class="mono">vanta.client / mods</span></div>
+      <div class="shot-bar"><span class="mono">orca.client / mods</span></div>
       <div class="shot-view"><img src="shot-mods.png" alt="Mod library" loading="lazy"></div>
     </figure>
   </article>
@@ -134,7 +152,7 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
   <article class="feat flip">
     <div class="feat-txt">
       <h2>Shaders without the setup</h2>
-      <p>Choose a pack and Vanta installs Iris and Sodium for you. Press Use and it is active the next time you launch.</p>
+      <p>Choose a pack and Orca installs Iris and Sodium for you. Press Use and it is active the next time you launch.</p>
       <ul class="tick">
         <li>Complementary, BSL, Photon, Solas and more</li>
         <li>Live download counts and previews</li>
@@ -142,7 +160,7 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
       </ul>
     </div>
     <figure class="shot">
-      <div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span class="mono">vanta.client / shaders</span></div>
+      <div class="shot-bar"><span class="mono">orca.client / shaders</span></div>
       <div class="shot-view"><img src="shot-shaders.png" alt="Shader library" loading="lazy"></div>
     </figure>
   </article>
@@ -150,26 +168,30 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
   <article class="feat">
     <div class="feat-txt">
       <h2>Yours to tune</h2>
-      <p>Five accent colours, glow strength, camera sway, transparency and a frame rate limit. The client is light on your PC and looks the way you want.</p>
+      <p>Seven accent colours, glow strength, mouse parallax, transparency and a frame rate limit. The client is light on your PC and looks the way you want.</p>
       <ul class="tick">
-        <li>Violet, Ice, Emerald, Rose or Silver</li>
+        <li>Violet, Ice, Emerald, Rose, Silver, Gold or Crimson</li>
         <li>Always on top and remembered window position</li>
         <li>30, 60 or 120 FPS</li>
       </ul>
     </div>
     <figure class="shot">
-      <div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span class="mono">vanta.client / settings</span></div>
+      <div class="shot-bar"><span class="mono">orca.client / settings</span></div>
       <div class="shot-view"><img src="shot-settings.png" alt="Settings" loading="lazy"></div>
     </figure>
   </article>
 
   <div class="closer">
-    <span class="closer-mark"><img src="mark.png" alt=""></span>
-    <h2>Ready when you are.</h2>
-    <div class="cta center">
-      <a class="btn" href="#/download">Get Vanta Client</a>
-      <a class="btn ghost" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Join Discord</a>
+    <div class="closer-copy">
+      <p class="kicker mono"><span>Orca Client</span><i></i><span>v0.1.0</span></p>
+      <h2>Ready when<br>you are.</h2>
+      <p class="closer-sub">Free, early build, Windows 10 or newer. Bring a Java Edition account and you're in — or start offline as Player.</p>
+      <div class="cta">
+        <a class="btn" href="#/download">Get Orca Client</a>
+        <a class="btn ghost" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Join Discord</a>
+      </div>
     </div>
+    <span class="closer-mark" aria-hidden="true"><img src="mark.png" alt=""></span>
   </div>
 </section>
 
@@ -185,24 +207,24 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
       <p>Search Modrinth, install with required dependencies, import your own files and remove anything in a click. Each Minecraft version has its own separate folder.</p>
     </article>
     <article class="frow">
-      <h3>Any release version</h3>
-      <p>The version list loads from Mojang. Pick a version and a memory amount on the Home page, then launch.</p>
+      <h3>Direct launch, any version</h3>
+      <p>Pick a version and a memory amount on the Home page and press Launch. Orca finds Java, downloads the game files and starts Minecraft directly — no official launcher needed.</p>
     </article>
     <article class="frow">
-      <h3>Cosmetics</h3>
-      <p>Capes, wings and hats. Your picks are saved today and the in-game part is coming soon.</p>
+      <h3>Level Rewards</h3>
+      <p>Earn experience and levels as you play, and unlock rewards for your time in game.</p>
     </article>
     <article class="frow">
-      <h3>Live console</h3>
-      <p>Game output appears in the client with names, paths, IPs and tokens hidden automatically.</p>
+      <h3>Live console and crash hints</h3>
+      <p>Game output appears in the client with names, paths, IPs and tokens hidden automatically. Crash hints point to the likely cause, and playtime is tracked as you go.</p>
     </article>
     <article class="frow">
-      <h3>Updates and release timer</h3>
-      <p>Read dev updates as they are posted and watch the countdown to the next release.</p>
+      <h3>Server browser</h3>
+      <p>Orca pings a built-in list of popular servers, shows live player counts and copies any address in a click.</p>
     </article>
     <article class="frow">
       <h3>Made to be customised</h3>
-      <p>Five accent colours, glow strength, camera sway, transparency, frame rate limit and always on top.</p>
+      <p>Seven accent colours, glow strength, mouse parallax, transparency, frame rate limit and always on top.</p>
     </article>
   </div>
 </section>
@@ -211,7 +233,7 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
 <section class="page" data-page="download">
   <div class="page-head">
     <h1>Download</h1>
-    <p class="lead left">Vanta Client is in development. This is an early build, and a sign-in will be requested in a future update.</p>
+    <p class="lead left">Orca Client is in development. This is an early build, and Microsoft sign-in is optional — you can play offline too.</p>
   </div>
   <div class="dl-grid">
     <div class="panel dl">
@@ -223,16 +245,16 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
         </div>
       </div>
       <a class="btn locked" id="dlBtn" role="button">Download unlocks at release</a>
-      <p class="dl-foot">Early build · sign-in planned for a future update</p>
+      <p class="dl-foot">Early build · Microsoft sign-in supported</p>
     </div>
     <div class="panel req">
       <h3>Requirements</h3>
       <ul>
-        <li>Minecraft Java Edition with the official launcher</li>
-        <li>Java is handled by the launcher</li>
+        <li>Minecraft Java Edition for online play</li>
+        <li>Java is found automatically</li>
         <li>4 GB RAM or more recommended</li>
-        <li>Internet connection for mods and updates</li>
-        <li>A sign-in will be required in a future update</li>
+        <li>Internet connection for mods, shaders and updates</li>
+        <li>No official launcher needed</li>
       </ul>
     </div>
   </div>
@@ -241,9 +263,9 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
     <h2>Install in 3 steps</h2>
   </div>
   <div class="steps">
-    <div class="step"><span class="step-num mono">01</span><p>Download and run VantaClient.exe. If Windows shows a warning, choose More info, then Run anyway.</p></div>
-    <div class="step"><span class="step-num mono">02</span><p>Open Vanta and press Launch Game.</p></div>
-    <div class="step"><span class="step-num mono">03</span><p>Choose "Vanta release" in the Minecraft Launcher and press Play.</p></div>
+    <div class="step"><span class="step-num mono">01</span><p>Download and run OrcaClient.exe. If Windows shows a warning, choose More info, then Run anyway.</p></div>
+    <div class="step"><span class="step-num mono">02</span><p>Open Orca, choose your Minecraft version and press Launch Game.</p></div>
+    <div class="step"><span class="step-num mono">03</span><p>Optional: sign in with Microsoft under Settings → Account for online play. Without it, Orca starts offline as Player.</p></div>
   </div>
 </section>
 
@@ -255,16 +277,16 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
   <div class="faq-layout">
     <aside class="faq-aside">
       <h2>Still curious?</h2>
-      <p class="muted">Can't find what you're looking for? Ask us on Discord and include your Vanta version and what happened.</p>
+      <p class="muted">Can't find what you're looking for? Ask us on Discord and include your Orca version and what happened.</p>
       <a class="btn ghost" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Join our Discord</a>
     </aside>
     <div class="faq">
-      <details class="panel" open><summary>Is Vanta Client free?</summary><p>Yes. Vanta Client is free to download and use.</p></details>
-      <details class="panel"><summary>Do I need to own Minecraft?</summary><p>Yes. You need Minecraft Java Edition and the official launcher. Vanta does not replace your Minecraft account or bypass ownership.</p></details>
-      <details class="panel"><summary>Is it safe?</summary><p>Vanta adds its own profile to the official launcher and keeps its game files in a separate folder. Your original launcher profiles are backed up the first time it runs.</p></details>
+      <details class="panel" open><summary>Is Orca Client free?</summary><p>Yes. Orca Client is free to download and use.</p></details>
+      <details class="panel"><summary>Do I need to own Minecraft?</summary><p>For online play, yes — you need Minecraft Java Edition and a Microsoft account that owns it. Orca does not replace your Minecraft account or bypass ownership, but you can try it offline as Player.</p></details>
+      <details class="panel"><summary>Is it safe?</summary><p>Orca launches the game directly and keeps its files in the usual Minecraft folder. Your existing launcher profiles are left alone, and your login tokens are stored locally on your PC.</p></details>
       <details class="panel"><summary>Will I get banned on servers?</summary><p>Each server has its own rules. Check the rules of any server before using mods or shaders on it.</p></details>
       <details class="panel"><summary>When does it release?</summary><p>See the countdown on the Home page. If the date changes, the client and this site will show it.</p></details>
-      <details class="panel"><summary>How do I report a bug?</summary><p>Contact us using the links in the footer and include your Vanta version and what happened.</p></details>
+      <details class="panel"><summary>How do I report a bug?</summary><p>Contact us using the links in the footer and include your Orca version and what happened.</p></details>
     </div>
   </div>
 </section>
@@ -282,13 +304,13 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
         <p class="muted">Last updated: <span class="year"></span></p>
       </div>
       <div class="panel legal">
-        <h3>1. Acceptance</h3><p>By downloading or using Vanta Client you agree to these terms. If you do not agree, do not use it.</p>
-        <h3>2. Not affiliated with Mojang</h3><p>Vanta Client is an independent project. It is not made by, endorsed by or affiliated with Mojang Studios, Microsoft or Minecraft. Minecraft is a trademark of Mojang Studios.</p>
-        <h3>3. License</h3><p>You may use Vanta Client for personal, non-commercial purposes. You may not resell it, redistribute modified copies, or claim it as your own.</p>
+        <h3>1. Acceptance</h3><p>By downloading or using Orca Client you agree to these terms. If you do not agree, do not use it.</p>
+        <h3>2. Not affiliated with Mojang</h3><p>Orca Client is an independent project. It is not made by, endorsed by or affiliated with Mojang Studios, Microsoft or Minecraft. Minecraft is a trademark of Mojang Studios.</p>
+        <h3>3. License</h3><p>You may use Orca Client for personal, non-commercial purposes. You may not resell it, redistribute modified copies, or claim it as your own.</p>
         <h3>4. Your responsibility</h3><p>You are responsible for following the rules of any server you join and the Minecraft EULA. We are not responsible for bans or penalties from third parties.</p>
         <h3>5. Third-party content</h3><p>Mods and shaders come from Modrinth and their authors. Each has its own license and we do not control it.</p>
-        <h3>6. No warranty</h3><p>Vanta Client is provided "as is" while in development. We do not guarantee it will be error free or always available, and we are not liable for damages from its use.</p>
-        <h3>7. Accounts</h3><p>Vanta Client may require you to sign in with an account in a future update. If so, you must give accurate information and keep your login secure.</p>
+        <h3>6. No warranty</h3><p>Orca Client is provided "as is" while in development. We do not guarantee it will be error free or always available, and we are not liable for damages from its use.</p>
+        <h3>7. Accounts</h3><p>Orca Client can sign in with a Microsoft account to play online. If you choose to sign in, you must give accurate information and keep your login secure.</p>
         <h3>8. Changes</h3><p>We may update the client, the website and these terms at any time. Continued use means you accept the changes.</p>
       </div>
     </div>
@@ -308,10 +330,10 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
         <p class="muted">Last updated: <span class="year"></span></p>
       </div>
       <div class="panel legal">
-        <h3>What we collect</h3><p>Vanta does not ask you to sign in right now, but we plan to request a sign-in in a future update. When that happens we will update this policy to explain what account information we collect and why. The client contacts our update server to fetch updates, announcements and the release time.</p>
+        <h3>What we collect</h3><p>Orca does not require you to sign in. If you choose to sign in with Microsoft or link Discord, those tokens and your account name are stored locally on your computer so Orca can launch the game online and show your profile. The client contacts our update server to fetch updates, announcements and the release time.</p>
         <h3>What stays on your PC</h3><p>Your settings, picks and installed files are stored locally on your computer.</p>
         <h3>Console redaction</h3><p>The in-client console hides usernames, file paths, IP addresses, emails, IDs and tokens before showing lines.</p>
-        <h3>Third parties</h3><p>The client talks to Modrinth, Mojang and Fabric services to list and download content. Their privacy policies apply to those requests.</p>
+        <h3>Third parties</h3><p>The client talks to Modrinth, Mojang, Fabric and Microsoft services to list and download content and to sign in. Their privacy policies apply to those requests.</p>
         <h3>Contact</h3><p>For questions about privacy, use the contact links in the footer.</p>
       </div>
     </div>
@@ -324,7 +346,7 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
   <div class="foot-inner">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="#/"><span class="mark"><img src="mark.png" alt=""></span><span class="brand-txt"><b>VANTA</b><small class="mono">CLIENT</small></span></a>
+        <a class="brand" href="#/"><span class="mark"><img src="mark.png" alt=""></span><span class="brand-txt"><b>ORCA</b><small class="mono">CLIENT</small></span></a>
         <p class="muted">Not affiliated with Mojang or Microsoft.</p>
       </div>
       <div class="foot-col">
@@ -345,13 +367,13 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
       </div>
     </div>
     <div class="foot-bottom mono">
-      <span>© <span class="year"></span> Vanta Client</span>
+      <span>© <span class="year"></span> Orca Client</span>
       <span>Minecraft Java Edition · Windows 10+</span>
     </div>
   </div>
 </footer>
 
 <div id="toast" role="status"></div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

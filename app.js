@@ -1,6 +1,6 @@
 /* ===== EDIT THESE ===== */
 const RELEASE_DATE = "2026-12-19T17:02:00-05:00";   // Sat Dec 19, 2026 5:02 PM Eastern (same moment for everyone, shown in each visitor's own time)
-const DOWNLOAD_URL = "VantaClient.exe";   // file the Download button saves
+const DOWNLOAD_URL = "OrcaClient.exe";   // file the Download button saves
 const VERSION      = "0.1.0";
 /* ====================== */
 
@@ -22,7 +22,7 @@ function toast(msg) {
   if (!L) return;
   const fill = $("#ldFill"), pct = $("#ldPct"), lab = $("#ldLabel");
   let seen = false;
-  try { seen = !!sessionStorage.getItem("vanta_seen"); } catch (e) {}
+  try { seen = !!sessionStorage.getItem("orca_seen"); } catch (e) {}
   const dur = REDUCED ? 200 : (seen ? 450 : 1300);
   document.body.classList.add("lock");
   const t0 = Date.now();
@@ -30,7 +30,7 @@ function toast(msg) {
   function finish() {
     if (done) return; done = true;
     L.classList.add("out"); document.body.classList.remove("lock");
-    try { sessionStorage.setItem("vanta_seen", "1"); } catch (e) {}
+    try { sessionStorage.setItem("orca_seen", "1"); } catch (e) {}
     setTimeout(() => { if (L.parentNode) L.parentNode.removeChild(L); }, 60);
   }
   function step() {
@@ -93,7 +93,7 @@ function route() {
   $$(".page").forEach(s => s.classList.toggle("show", s.dataset.page === p));
   $$("#nav a").forEach(a => a.classList.toggle("on", a.dataset.p === p));
   setNav(false);
-  document.title = (p === "home" ? "Vanta Client" : p[0].toUpperCase() + p.slice(1) + " - Vanta Client");
+  document.title = (p === "home" ? "Orca Client" : p[0].toUpperCase() + p.slice(1) + " - Orca Client");
   window.scrollTo({ top: 0, behavior: "instant" });
   activeTocLink();
 }
@@ -163,7 +163,7 @@ $$(".year").forEach(y => y.textContent = new Date().toLocaleDateString([], { yea
 
 /* ---------- hero screenshots: tabs ---------- */
 (function stage() { try {
-  const st = $("#stage"), fr = $("#frame"), imgs = $$("img", fr), tabs = $$("#tabs button");
+  const st = $("#stage"), fr = $("#frame"), imgs = $$(".frame-body img", fr), tabs = $$("#tabs button");
   const label = $("#stageLabel");
   const names = ["home", "mods", "shaders", "settings"];
   if (!st || !fr) return;
@@ -175,6 +175,46 @@ $$(".year").forEach(y => y.textContent = new Date().toLocaleDateString([], { yea
   tabs.forEach((b, k) => b.onclick = () => show(k));
   show(0);
   } catch (e) { console.warn("stage disabled", e); }
+})();
+
+/* ---------- ticker: duplicate the strip once so it loops seamlessly ---------- */
+(function ticker() {
+  const m = $(".marquee"), t = $(".marquee-track");
+  if (!m || !t || REDUCED) return;
+  const dup = document.createElement("div");
+  dup.className = "ticker-dup";
+  dup.setAttribute("aria-hidden", "true");
+  dup.innerHTML = t.innerHTML;
+  t.appendChild(dup);
+  m.classList.add("live");
+})();
+
+/* ---------- reveal feature blocks as they enter the viewport ---------- */
+(function reveal() {
+  if (REDUCED || !("IntersectionObserver" in window)) return;
+  const els = $$(".feat, .frow, .closer");
+  if (!els.length) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+  els.forEach(el => { el.setAttribute("data-reveal", ""); io.observe(el); });
+})();
+
+/* ---------- background parallax on the ridgeline ---------- */
+(function parallax() {
+  if (REDUCED) return;
+  const sc = $(".scene");
+  if (!sc) return;
+  let raf = 0;
+  addEventListener("scroll", () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      sc.style.setProperty("--sy", (-Math.min(scrollY, 2400) * 0.045).toFixed(1) + "px");
+    });
+  }, { passive: true });
 })();
 
 /* ---------- toc scroll spy ---------- */
