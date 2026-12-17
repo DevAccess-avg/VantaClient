@@ -55,9 +55,9 @@ async function claim(redis, secret, ip, body) {
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
-  if (req.method !== "POST") return res.status(405).json({ error: "method" });
   let cfg;
   try { cfg = env(); } catch (e) { return res.status(503).json({ error: "unavailable" }); }
+  if (req.method !== "POST") return res.status(405).json({ error: "method" });
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
   try {
     const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
