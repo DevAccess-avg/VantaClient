@@ -10,33 +10,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=23">
 <script>document.documentElement.classList.add("js");</script>
+<script>try{var t=localStorage.getItem("orca_theme");if(t)document.documentElement.dataset.theme=t;["lights","scenery","motion"].forEach(function(k){if(localStorage.getItem("orca_"+k)==="off")document.documentElement.classList.add("no-"+k)})}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="scene" aria-hidden="true">
-  <div class="aurora a1"></div>
-  <div class="aurora a2"></div>
-  <div class="aurora a3"></div>
-  <div class="shoot s1"></div>
-  <div class="shoot s2"></div>
+  <div class="sky"></div>
+  <div class="moon"></div>
   <div class="bg-stars"></div>
   <svg class="ridges" viewBox="0 0 1600 520" preserveAspectRatio="none" focusable="false">
-    <defs>
-      <linearGradient id="rgFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E1540"/><stop offset="1" stop-color="#0E0A1C"/></linearGradient>
-      <linearGradient id="rgMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140E2A"/><stop offset="1" stop-color="#07050E"/></linearGradient>
-      <linearGradient id="rgNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0714"/><stop offset="1" stop-color="#030205"/></linearGradient>
-    </defs>
-    <path class="far" d="M0 520 L0 260 H40 V280 H80 V268 H120 V272 H160 V288 H200 V264 H240 V280 H280 V288 H320 V272 H360 V296 H400 V260 H440 V260 H480 V280 H520 V272 H560 V268 H600 V288 H640 V256 H680 V268 H720 V272 H760 V252 H800 V272 H840 V284 H880 V272 H920 V284 H960 V272 H1000 V264 H1040 V296 H1080 V268 H1120 V276 H1160 V284 H1200 V264 H1240 V276 H1280 V280 H1320 V260 H1360 V276 H1400 V264 H1440 V248 H1480 V280 H1520 V280 H1560 V280 H1600 V280 H1600 V520 Z"/>
-    <path class="mid" d="M0 520 L0 356 H64 V336 H128 V356 H192 V372 H256 V368 H320 V364 H384 V336 H448 V336 H512 V364 H576 V368 H640 V368 H704 V352 H768 V328 H832 V340 H896 V360 H960 V356 H1024 V364 H1088 V348 H1152 V336 H1216 V360 H1280 V364 H1344 V356 H1408 V364 H1472 V340 H1536 V348 H1600 V368 H1600 V520 Z"/>
-    <path class="near" d="M0 520 L0 428 H96 V416 H192 V420 H288 V440 H384 V432 H480 V436 H576 V428 H672 V420 H768 V432 H864 V428 H960 V432 H1056 V432 H1152 V420 H1248 V420 H1344 V436 H1440 V428 H1536 V432 H1600 V520 Z"/>
+    <path class="far" d="M0 520 V250 V250 H40 V242 H80 V250 H120 V234 H160 V218 H200 V234 H240 V218 H280 V218 H320 V234 H360 V218 H400 V234 H440 V226 H480 V210 H520 V210 H560 V218 H600 V226 H640 V210 H680 V210 H720 V210 H760 V226 H800 V234 H840 V218 H880 V234 H920 V218 H960 V210 H1000 V226 H1040 V210 H1080 V226 H1120 V242 H1160 V250 H1200 V234 H1240 V226 H1280 V210 H1320 V226 H1360 V218 H1400 V218 H1440 V226 H1480 V218 H1520 V234 H1560 V218 H1600 V520 Z"/>
+    <path class="mid" d="M0 520 V345 V361 H64 V361 H128 V377 H192 V369 H256 V353 H320 V369 H384 V381 H448 V373 H512 V373 H576 V357 H640 V373 H704 V357 H768 V373 H832 V357 H896 V373 H960 V365 H1024 V373 H1088 V381 H1152 V381 H1216 V381 H1280 V381 H1344 V381 H1408 V381 H1472 V381 H1536 V381 H1600 V520 Z"/>
+    <path class="near" d="M0 520 V425 V419 H96 V413 H192 V407 H288 V403 H384 V415 H480 V415 H576 V427 H672 V433 H768 V433 H864 V439 H960 V439 H1056 V447 H1152 V435 H1248 V423 H1344 V435 H1440 V441 H1536 V435 H1600 V520 Z"/>
   </svg>
-  <canvas class="snow" id="snow"></canvas>
-  <svg class="pines pl" viewBox="0 0 360 300" focusable="false"><g transform="translate(0 0) scale(1)"><rect x="88" y="258" width="24" height="34" fill="#0B0816"/><polygon class="t" points="100,8 152,92 126,92 172,172 142,172 192,262 8,262 58,172 28,172 74,92 48,92"/><polyline class="snow-line" points="100,8 118,38 104,44 128,74"/><circle class="o" cx="95" cy="60" r="3.4" style="--d:2.4s;--dl:-0s"/><circle class="o w" cx="112" cy="120" r="3.4" style="--d:3.6s;--dl:-5s"/><circle class="o" cx="78" cy="132" r="3.4" style="--d:4.8s;--dl:-4s"/><circle class="o w" cx="130" cy="205" r="3.4" style="--d:3.0s;--dl:-3s"/><circle class="o" cx="68" cy="215" r="3.4" style="--d:4.2s;--dl:-2s"/><circle class="o w" cx="104" cy="176" r="3.4" style="--d:2.4s;--dl:-1s"/><circle class="o" cx="150" cy="238" r="3.4" style="--d:3.6s;--dl:-0s"/><circle class="o w" cx="46" cy="242" r="3.4" style="--d:4.8s;--dl:-5s"/></g><g transform="translate(200 116) scale(0.6)"><rect x="88" y="258" width="24" height="34" fill="#0B0816"/><polygon class="t" points="100,8 152,92 126,92 172,172 142,172 192,262 8,262 58,172 28,172 74,92 48,92"/><polyline class="snow-line" points="100,8 118,38 104,44 128,74"/><circle class="o w" cx="95" cy="60" r="3.4" style="--d:4.2s;--dl:-2s"/><circle class="o" cx="112" cy="120" r="3.4" style="--d:2.4s;--dl:-1s"/><circle class="o w" cx="78" cy="132" r="3.4" style="--d:3.6s;--dl:-0s"/><circle class="o" cx="130" cy="205" r="3.4" style="--d:4.8s;--dl:-5s"/><circle class="o w" cx="68" cy="215" r="3.4" style="--d:3.0s;--dl:-4s"/><circle class="o" cx="104" cy="176" r="3.4" style="--d:4.2s;--dl:-3s"/><circle class="o w" cx="150" cy="238" r="3.4" style="--d:2.4s;--dl:-2s"/><circle class="o" cx="46" cy="242" r="3.4" style="--d:3.6s;--dl:-1s"/></g></svg>
-  <svg class="pines pr" viewBox="0 0 360 300" focusable="false"><g transform="translate(0 0) scale(1)"><rect x="88" y="258" width="24" height="34" fill="#0B0816"/><polygon class="t" points="100,8 152,92 126,92 172,172 142,172 192,262 8,262 58,172 28,172 74,92 48,92"/><polyline class="snow-line" points="100,8 118,38 104,44 128,74"/><circle class="o" cx="95" cy="60" r="3.4" style="--d:3.0s;--dl:-4s"/><circle class="o w" cx="112" cy="120" r="3.4" style="--d:4.2s;--dl:-3s"/><circle class="o" cx="78" cy="132" r="3.4" style="--d:2.4s;--dl:-2s"/><circle class="o w" cx="130" cy="205" r="3.4" style="--d:3.6s;--dl:-1s"/><circle class="o" cx="68" cy="215" r="3.4" style="--d:4.8s;--dl:-0s"/><circle class="o w" cx="104" cy="176" r="3.4" style="--d:3.0s;--dl:-5s"/><circle class="o" cx="150" cy="238" r="3.4" style="--d:4.2s;--dl:-4s"/><circle class="o w" cx="46" cy="242" r="3.4" style="--d:2.4s;--dl:-3s"/></g><g transform="translate(200 116) scale(0.6)"><rect x="88" y="258" width="24" height="34" fill="#0B0816"/><polygon class="t" points="100,8 152,92 126,92 172,172 142,172 192,262 8,262 58,172 28,172 74,92 48,92"/><polyline class="snow-line" points="100,8 118,38 104,44 128,74"/><circle class="o w" cx="95" cy="60" r="3.4" style="--d:4.8s;--dl:-0s"/><circle class="o" cx="112" cy="120" r="3.4" style="--d:3.0s;--dl:-5s"/><circle class="o w" cx="78" cy="132" r="3.4" style="--d:4.2s;--dl:-4s"/><circle class="o" cx="130" cy="205" r="3.4" style="--d:2.4s;--dl:-3s"/><circle class="o w" cx="68" cy="215" r="3.4" style="--d:3.6s;--dl:-2s"/><circle class="o" cx="104" cy="176" r="3.4" style="--d:4.8s;--dl:-1s"/><circle class="o w" cx="150" cy="238" r="3.4" style="--d:3.0s;--dl:-0s"/><circle class="o" cx="46" cy="242" r="3.4" style="--d:4.2s;--dl:-5s"/></g></svg>
   <div class="fog"></div>
+  <canvas class="snow" id="snow"></canvas>
 </div>
 
 <!-- loader -->
@@ -70,6 +61,7 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
       <a href="#/terms" data-p="terms">Terms</a>
       <a href="#/privacy" data-p="privacy">Privacy</a>
       <a href="#/refunds" data-p="refunds">Refunds</a>
+      <a href="#/settings" data-p="settings">Settings</a>
     </nav>
     <div class="head-right">
       <a class="btn sm head-cta" href="#/download">Get Orca</a>
@@ -79,21 +71,19 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
 </header>
 <div class="lights" id="lights" aria-hidden="true"></div>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
 <!-- HOME -->
 <section class="page" data-page="home">
   <div class="hero">
     <div class="hero-copy">
       <p class="holiday"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5M3 10.2l3.7 1-1 3.7M21 10.2l-3.7 1 1 3.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Merry Christmas from the Orca team</p>
-      <p class="kicker mono"><span>Minecraft Java launcher</span><i></i><span>Windows</span></p>
       <h1>Launch Minecraft with mods.</h1>
       <p class="lead">Orca is a Minecraft launcher and client in one app. Pick a version, add mods and shaders from Modrinth, and press Launch. You don't need the official launcher.</p>
       <div class="cta">
         <a class="btn" href="#/download">Download
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="btn ghost" href="#/features">See features</a>
         <a class="btn ghost" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.3 5.4A17 17 0 0 0 15 4l-.6 1.2a15.7 15.7 0 0 0-4.8 0L9 4a17 17 0 0 0-4.3 1.4C2 9 1.2 12.5 1.6 16c1.6 1.2 3.2 2 4.7 2.5l1-1.6c-.6-.2-1.2-.5-1.8-.9l.4-.3c3 1.4 6.2 1.4 9.2 0l.4.3c-.6.4-1.2.7-1.8.9l1 1.6c1.5-.5 3.1-1.3 4.7-2.5.5-4-.8-7.5-3.1-10.6ZM8.6 14c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Zm6.8 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Z"/></svg>
           Join Discord
@@ -109,12 +99,6 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
         <div class="cd-cell"><b><span id="cdS">00</span></b><small>Sec</small></div>
       </div>
       <p class="cd-note" id="cdNote"></p>
-      <ul class="spec">
-        <li><span>Version</span><b>0.1.0 (early build)</b></li>
-        <li><span>Platform</span><b>Windows 10+, 64-bit</b></li>
-        <li><span>Sign-in</span><b>Optional</b></li>
-        <li><span>Launch</span><b>Direct, no official launcher</b></li>
-      </ul>
     </aside>
     <div class="stage" id="stage">
       <div class="frame" id="frame">
@@ -140,11 +124,6 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
     </div>
   </div>
 
-  <div class="marquee">
-    <div class="marquee-track">
-      <span>Happy holidays</span><i></i><span>Direct launch</span><i></i><span>Fabric support</span><i></i><span>Modrinth mods</span><i></i><span>Iris and Sodium</span><i></i><span>Any Minecraft version</span><i></i><span>Server list</span><i></i><span>PC scan</span><i></i><span>Level rewards</span><i></i><span>Console</span><i></i><span>7 accent colours</span>
-    </div>
-  </div>
 
   <!-- feature rows -->
   <article class="feat">
@@ -249,6 +228,7 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
     <h1>Purchase a built in Orca cheat menu.</h1>
     <p class="lead left" id="storeLead"></p>
   </div>
+  <p class="panel store-ticket">For now to purchase please make a ticket in the discord and wait for store support. <a class="btn sm" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Open Discord</a></p>
   <div class="store-grid" id="storeGrid"></div>
   <p class="muted store-note" id="storeNote"></p>
   <p class="muted store-note store-refund">Refunds are available on the 2 week and 3 month plans only. Lifetime purchases are final. <a href="#/refunds">Read the refund policy</a>.</p>
@@ -269,7 +249,7 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
           <p class="muted">Windows 10 or newer, 64-bit. Version <span id="verTxt" class="mono">0.1.0</span>.</p>
         </div>
       </div>
-      <a class="btn locked" id="dlBtn" role="button">Download unlocks at release</a>
+      <a class="btn locked" id="dlBtn" role="button" tabindex="0" aria-disabled="true">Download unlocks at release</a>
       <p class="dl-foot">Early build. Microsoft sign-in supported.</p>
     </div>
     <div class="panel req">
@@ -326,7 +306,7 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
     <div class="legal-main">
       <div class="page-head">
         <h1>Terms of Service</h1>
-        <p class="muted">Last updated: <span class="year"></span></p>
+        <p class="muted">Last updated: December 2026</p>
       </div>
       <div class="panel legal">
         <h3>1. Acceptance</h3><p>By downloading or using Orca Client you agree to these terms. If you do not agree, do not use it.</p>
@@ -352,7 +332,7 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
     <div class="legal-main">
       <div class="page-head">
         <h1>Privacy Policy</h1>
-        <p class="muted">Last updated: <span class="year"></span></p>
+        <p class="muted">Last updated: December 2026</p>
       </div>
       <div class="panel legal">
         <h3>What we collect</h3><p>Orca does not require you to sign in. If you choose to sign in with Microsoft or link Discord, those tokens and your account name are stored locally on your computer so Orca can launch the game online and show your profile. The client contacts our update server to fetch updates, announcements and the release time.</p>
@@ -375,7 +355,7 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
     <div class="legal-main">
       <div class="page-head">
         <h1>Refund Policy</h1>
-        <p class="muted">Last updated: <span class="year"></span></p>
+        <p class="muted">Last updated: December 2026</p>
       </div>
       <div class="panel legal">
         <h3>1. Eligible purchases</h3><p>Refunds are available for the 2 week and 3 month Orca Plus purchase options.</p>
@@ -385,6 +365,48 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
         <h3>5. Access after a refund</h3><p>When a purchase is refunded, your access to Orca Plus from that purchase ends.</p>
         <h3>6. Changes</h3><p>We may update this policy at any time. The policy shown on this page when you buy is the one that applies to your purchase.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" data-page="settings">
+  <div class="page-head">
+    <h1>Site settings</h1>
+    <p class="lead left">Change how this website looks. Your choices are saved in this browser.</p>
+  </div>
+  <div class="panel settings">
+    <div class="set-row stack">
+      <div><h3>Theme colour</h3><p>Used across the whole site.</p></div>
+      <div class="swatches">
+        <button type="button" class="swatch" data-theme-pick="violet" style="--sw:#9B80F5" aria-pressed="false"><i></i>Violet</button>
+        <button type="button" class="swatch" data-theme-pick="ice" style="--sw:#56B4F5" aria-pressed="false"><i></i>Ice</button>
+        <button type="button" class="swatch" data-theme-pick="emerald" style="--sw:#34D399" aria-pressed="false"><i></i>Emerald</button>
+        <button type="button" class="swatch" data-theme-pick="rose" style="--sw:#FB6F9C" aria-pressed="false"><i></i>Rose</button>
+        <button type="button" class="swatch" data-theme-pick="silver" style="--sw:#C8CBD8" aria-pressed="false"><i></i>Silver</button>
+        <button type="button" class="swatch" data-theme-pick="gold" style="--sw:#E5AE45" aria-pressed="false"><i></i>Gold</button>
+        <button type="button" class="swatch" data-theme-pick="crimson" style="--sw:#E5484D" aria-pressed="false"><i></i>Crimson</button>
+      </div>
+    </div>
+    <div class="set-row">
+      <div><h3>Snow</h3><p>Falling snow in the background.</p></div>
+      <button type="button" class="switch" role="switch" data-set="snow" aria-checked="true" aria-label="Snow"><i></i></button>
+    </div>
+    <div class="set-row">
+      <div><h3>Christmas lights</h3><p>The string of lights under the menu.</p></div>
+      <button type="button" class="switch" role="switch" data-set="lights" aria-checked="true" aria-label="Christmas lights"><i></i></button>
+    </div>
+    <div class="set-row">
+      <div><h3>Mountains</h3><p>The landscape along the bottom of the screen.</p></div>
+      <button type="button" class="switch" role="switch" data-set="scenery" aria-checked="true" aria-label="Mountains"><i></i></button>
+    </div>
+    <div class="set-row">
+      <div><h3>Animations</h3><p>Twinkling, glowing and fading effects.</p></div>
+      <button type="button" class="switch" role="switch" data-set="motion" aria-checked="true" aria-label="Animations"><i></i></button>
+    </div>
+    <div class="set-row">
+      <div><h3>Reset</h3><p>Go back to the default look.</p></div>
+      <button type="button" class="btn ghost sm" id="setReset">Reset settings</button>
     </div>
   </div>
 </section>
@@ -427,6 +449,6 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
 </footer>
 
 <div id="toast" role="status"></div>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

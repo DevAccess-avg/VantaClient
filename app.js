@@ -26,7 +26,7 @@ const STORE_PLANS = [
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const PAGES = ["home", "features", "store", "download", "faq", "terms", "privacy", "refunds"];
+const PAGES = ["home", "features", "store", "download", "faq", "terms", "privacy", "refunds", "settings"];
 const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* toast */
@@ -73,6 +73,10 @@ if (burger) burger.onclick = () => setNav(!nav.classList.contains("open"));
 $$("#nav a").forEach(a => a.addEventListener("click", () => setNav(false)));
 addEventListener("keydown", e => { if (e.key === "Escape") setNav(false); });
 
+/* skip link: "#main" is not a page, so focus <main> instead of letting the router send people home */
+const skip = $(".skip");
+if (skip) skip.addEventListener("click", e => { e.preventDefault(); $("#main").focus(); });
+
 /* ---------- legal table of contents ---------- */
 function buildTocs() {
   $$(".legal-layout").forEach((layout, pi) => {
@@ -96,7 +100,7 @@ function buildTocs() {
 }
 function activeTocLink() {
   const page = $(".page.show");
-  if (!page || !page.dataset.page.match(/terms|privacy/)) return;
+  if (!page || !page.dataset.page.match(/terms|privacy|refunds/)) return;
   const heads = $$(".page.show .legal h3");
   const links = $$(".page.show .toc-links a");
   if (!heads.length) return;
@@ -143,12 +147,14 @@ function updateDl() {
       dl.classList.remove("locked");
       dl.textContent = "Download for Windows";
       dl.href = DOWNLOAD_URL; dl.setAttribute("download", DOWNLOAD_URL.split("/").pop());
+      dl.removeAttribute("aria-disabled"); dl.removeAttribute("tabindex");
     }
   } else {
     const t = Math.max(0, Math.floor((new Date(RELEASE_DATE) - Date.now()) / 1000));
     const p = n => String(n).padStart(2, "0");
     dl.classList.add("locked");
     dl.removeAttribute("href"); dl.removeAttribute("download");
+    dl.setAttribute("aria-disabled", "true"); dl.tabIndex = 0;
     dl.textContent = "Locked - unlocks in " + Math.floor(t / 86400) + "d " + p(Math.floor(t % 86400 / 3600)) + "h " + p(Math.floor(t % 3600 / 60)) + "m " + p(t % 60) + "s";
   }
 }
@@ -157,9 +163,11 @@ if (dlBtn) dlBtn.addEventListener("click", e => {
   if (!isReleased()) { e.preventDefault(); toast("Not out yet. The download unlocks when the timer reaches zero."); }
   else toast("Your download is starting...");
 });
+// an <a> without href ignores Enter, so the locked button needs this to show its message
+if (dlBtn) dlBtn.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && !isReleased()) { e.preventDefault(); dlBtn.click(); } });
 updateDl();
 $$("[data-soon]").forEach(a => a.onclick = e => { e.preventDefault(); toast("Link coming soon."); });
-$$(".year").forEach(y => y.textContent = new Date().toLocaleDateString([], { year: "numeric", month: "long" }));
+$$(".year").forEach(y => y.textContent = new Date().getFullYear());
 
 /* ---------- store ---------- */
 const money = n => "$" + Number(n).toFixed(2);
@@ -217,7 +225,7 @@ function checkStorePricing() {
     if (plan.url) { buy.href = plan.url; buy.target = "_blank"; buy.rel = "noopener"; }
     else {
       buy.href = "#/store";
-      buy.addEventListener("click", e => { e.preventDefault(); toast("Checkout isn't set up yet."); });
+      buy.addEventListener("click", e => { e.preventDefault(); toast("To purchase, make a ticket in our Discord."); });
     }
     card.appendChild(buy);
     grid.appendChild(card);
@@ -239,6 +247,7 @@ function checkStorePricing() {
     s.style.top = (rnd() * 100).toFixed(2) + "%";
     if (r < 0.2) s.classList.add("acc");
     if (r > 0.8) s.classList.add("big");
+    if (r > 0.3 && r < 0.55) s.classList.add("tw");
     s.style.setProperty("--d", (2.4 + rnd() * 3.8).toFixed(2) + "s");
     s.style.setProperty("--dl", (-rnd() * 6).toFixed(2) + "s");
     host.appendChild(s);
@@ -263,7 +272,7 @@ function checkStorePricing() {
     W = innerWidth; H = innerHeight;
     cv.width = W * d; cv.height = H * d;
     ctx.setTransform(d, 0, 0, d, 0, 0);
-    const n = Math.round(Math.min(120, W / 12));
+    const n = Math.round(Math.min(80, W / 18));
     while (flakes.length < n) flakes.push(mk(true));
     flakes.length = n;
   }
@@ -305,46 +314,42 @@ function checkStorePricing() {
 (function lights() {
   const host = $("#lights");
   if (!host) return;
-  const NS = "http://www.w3.org/2000/svg";
-  /* bulb colours: [highlight, body, edge, glow] */
+  /* bulb colours: [centre, body, glow]. Add or swap rows to change them */
   const COLS = [
-    ["#FFFFFF", "#E9E5FF", "#8F8AA8", "#E4DDFF"],
-    ["#E4DAFF", "#A58CFF", "#5B3BC8", "#9B80F5"],
-    ["#BBA6FF", "#6A47E0", "#2E1C6B", "#6A47E0"]
+    ["#FFFFFF", "#FFE9C4", "#FFD9A0"],   // warm white
+    ["#F1ECFF", "var(--acc-hi)", "var(--acc-hi)"],   // theme colour, light
+    ["#FFFFFF", "#FFE9C4", "#FFD9A0"],   // warm white
+    ["var(--acc-hi)", "var(--acc)", "var(--acc)"]    // theme colour, deep
   ];
-  function defs() {
-    let d = '<defs><linearGradient id="lgSock" x1="0" x2="1"><stop offset="0" stop-color="#14111C"/><stop offset=".45" stop-color="#4A4459"/><stop offset="1" stop-color="#14111C"/></linearGradient>';
-    COLS.forEach((c, i) => {
-      d += '<radialGradient id="lgB' + i + '" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".3" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></radialGradient>' +
-           '<radialGradient id="lgG' + i + '"><stop offset="0" stop-color="' + c[3] + '" stop-opacity=".6"/><stop offset=".45" stop-color="' + c[3] + '" stop-opacity=".16"/><stop offset="1" stop-color="' + c[3] + '" stop-opacity="0"/></radialGradient>';
-    });
-    return d + "</defs>";
-  }
   function build() {
-    const W = innerWidth, seg = W < 700 ? 112 : 150, sag = 20, top = 3, H = 58;
-    const n = Math.ceil(W / seg);
-    let wire = "M0 " + top, glows = "", bulbs = "", k = 0;
+    const W = innerWidth, small = W < 700;
+    const n = Math.max(2, Math.round(W / (small ? 130 : 210)));
+    const seg = W / n, per = small ? 3 : 4, sag = small ? 11 : 15, top = 2, H = 56;
+    let defs = "", wire = "M0 " + top, bulbs = "", hooks = "", k = 0;
+    COLS.forEach((c, i) => {
+      defs += '<radialGradient id="lgB' + i + '" cx=".5" cy=".42" r=".65"><stop offset="0" style="stop-color:' + c[0] + '"/><stop offset="1" style="stop-color:' + c[1] + '"/></radialGradient>' +
+        '<radialGradient id="lgG' + i + '"><stop offset="0" style="stop-color:' + c[2] + '" stop-opacity=".55"/><stop offset=".4" style="stop-color:' + c[2] + '" stop-opacity=".18"/><stop offset="1" style="stop-color:' + c[2] + '" stop-opacity="0"/></radialGradient>';
+    });
     for (let i = 0; i < n; i++) {
-      const x0 = i * seg, x1 = x0 + seg;
-      wire += " Q" + (x0 + seg / 2) + " " + (top + sag * 2) + " " + x1 + " " + top;
-      [0.17, 0.39, 0.61, 0.83].forEach(t => {
-        const x = x0 + seg * t, y = (1 - t) * (1 - t) * top + 2 * (1 - t) * t * (top + sag * 2) + t * t * top;
-        const c = k % 3, pat = k % 4, d = [3.4, 2.2, 4.6, 2.9][pat], dl = "-" + ((k * 7) % 9) * 0.5;
-        const X = x.toFixed(1), Y = y.toFixed(1);
-        glows += '<circle class="lg-glow p' + pat + '" cx="' + X + '" cy="' + (y + 13).toFixed(1) + '" r="19" fill="url(#lgG' + c + ')" style="--d:' + d + 's;--dl:' + dl + 's"/>';
-        bulbs += '<g class="lg-swing" style="transform-origin:' + X + 'px ' + Y + 'px;--sd:' + (4.5 + (k % 5) * 0.7).toFixed(1) + 's;--sl:-' + (k % 7) + 's">' +
-          '<path class="lg-body p' + pat + '" style="--d:' + d + 's;--dl:' + dl + 's" fill="url(#lgB' + c + ')" d="M' + (x - 2.6).toFixed(1) + " " + (y + 5).toFixed(1) + "v2.4C" + (x - 7.4).toFixed(1) + " " + (y + 11).toFixed(1) + " " + (x - 6.4).toFixed(1) + " " + (y + 19.5).toFixed(1) + " " + X + " " + (y + 20.5).toFixed(1) + "C" + (x + 6.4).toFixed(1) + " " + (y + 19.5).toFixed(1) + " " + (x + 7.4).toFixed(1) + " " + (y + 11).toFixed(1) + " " + (x + 2.6).toFixed(1) + " " + (y + 7.4).toFixed(1) + 'v-2.4Z"/>' +
-          '<ellipse cx="' + (x - 2.4).toFixed(1) + '" cy="' + (y + 11.5).toFixed(1) + '" rx="1.3" ry="3" fill="#fff" opacity=".55" transform="rotate(14 ' + (x - 2.4).toFixed(1) + " " + (y + 11.5).toFixed(1) + ')"/>' +
-          '<rect x="' + (x - 3.4).toFixed(1) + '" y="' + (y - 1).toFixed(1) + '" width="6.8" height="6.4" rx="1.4" fill="url(#lgSock)"/>' +
-          '<path d="M' + (x - 3.4).toFixed(1) + " " + (y + 1.3).toFixed(1) + "h6.8M" + (x - 3.4).toFixed(1) + " " + (y + 3.3).toFixed(1) + 'h6.8" stroke="#0A0810" stroke-width=".7" opacity=".8"/></g>';
-        k++;
-      });
+      const x0 = i * seg;
+      wire += " Q" + (x0 + seg / 2).toFixed(1) + " " + (top + sag * 2) + " " + (x0 + seg).toFixed(1) + " " + top;
+      if (i) hooks += '<circle cx="' + x0.toFixed(1) + '" cy="' + top + '" r="2.2" fill="#4A4266"/>';
+      for (let j = 0; j < per; j++, k++) {
+        const t = (j + 0.5) / per;
+        const x = x0 + seg * t, y = top + 4 * sag * t * (1 - t);
+        const tilt = (0.5 - t) * 22;                 // bulbs lean with the curve of the wire
+        const c = k % COLS.length;
+        const timing = "--d:3.6s;--dl:-" + ((k % 6) * 0.6).toFixed(1) + "s";   // soft wave along the string
+        bulbs += '<g transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + tilt.toFixed(1) + ')">' +
+          '<circle class="lg-glow" cy="12" r="18" fill="url(#lgG' + c + ')" style="' + timing + '"/>' +
+          '<rect x="-2.5" y="-1" width="5" height="6" rx="1.5" fill="#2A2440"/>' +
+          '<path class="lg-body" fill="url(#lgB' + c + ')" style="' + timing + '" d="M0 4.5C3.2 4.5 4.6 7.5 4.3 11C4 14.5 1.8 17.5 0 19C-1.8 17.5 -4 14.5 -4.3 11C-4.6 7.5 -3.2 4.5 0 4.5Z"/>' +
+          "</g>";
+      }
     }
-    host.innerHTML = '<svg xmlns="' + NS + '" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" focusable="false">' + defs() +
-      '<g class="lg-glows">' + glows + "</g>" +
-      '<path d="' + wire + '" fill="none" stroke="#08060C" stroke-width="2.6" stroke-linecap="round"/>' +
-      '<path d="' + wire + '" fill="none" stroke="rgba(255,255,255,.2)" stroke-width=".8" transform="translate(0 -.9)"/>' +
-      bulbs + "</svg>";
+    host.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" focusable="false"><defs>' + defs + "</defs>" +
+      '<path d="' + wire + '" fill="none" stroke="#4A4266" stroke-width="1.4"/>' +
+      bulbs + hooks + "</svg>";
   }
   let rt = 0;
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 150); });
@@ -367,18 +372,6 @@ function checkStorePricing() {
   } catch (e) { console.warn("stage disabled", e); }
 })();
 
-/* ---------- ticker: duplicate the strip once so it loops seamlessly ---------- */
-(function ticker() {
-  const m = $(".marquee"), t = $(".marquee-track");
-  if (!m || !t || REDUCED) return;
-  const dup = document.createElement("div");
-  dup.className = "ticker-dup";
-  dup.setAttribute("aria-hidden", "true");
-  dup.innerHTML = t.innerHTML;
-  t.appendChild(dup);
-  m.classList.add("live");
-})();
-
 /* ---------- reveal feature blocks as they enter the viewport ---------- */
 (function reveal() {
   if (REDUCED || !("IntersectionObserver" in window)) return;
@@ -392,26 +385,46 @@ function checkStorePricing() {
   els.forEach(el => { el.setAttribute("data-reveal", ""); io.observe(el); });
 })();
 
-/* ---------- background parallax on the ridgeline ---------- */
-(function parallax() {
-  if (REDUCED) return;
-  const sc = $(".scene");
-  if (!sc) return;
-  let raf = 0;
-  addEventListener("scroll", () => {
-    if (raf) return;
-    raf = requestAnimationFrame(() => {
-      raf = 0;
-      sc.style.setProperty("--sy", (-Math.min(scrollY, 2400) * 0.045).toFixed(1) + "px");
-    });
-  }, { passive: true });
-})();
-
 /* ---------- toc scroll spy ---------- */
 let tocTick = false;
 addEventListener("scroll", () => {
   if (tocTick) return; tocTick = true;
   requestAnimationFrame(() => { tocTick = false; activeTocLink(); });
 }, { passive: true });
+
+/* ---------- site settings ---------- */
+(function settings() {
+  const root = document.documentElement;
+  const switches = $$("[data-set]"), swatches = $$("[data-theme-pick]");
+  const snowBtn = $("#snowBtn");          // the footer button already controls the snow
+  const save = (k, v) => { try { localStorage.setItem("orca_" + k, v); } catch (e) {} };
+  const isOn = k => k === "snow"
+    ? !!snowBtn && !snowBtn.hidden && snowBtn.getAttribute("aria-pressed") === "true"
+    : !root.classList.contains("no-" + k);
+  function paint() {
+    switches.forEach(s => s.setAttribute("aria-checked", isOn(s.dataset.set) ? "true" : "false"));
+    const theme = root.dataset.theme || "violet";
+    swatches.forEach(b => b.setAttribute("aria-pressed", b.dataset.themePick === theme ? "true" : "false"));
+  }
+  function setOn(k, on) {
+    if (k === "snow") { if (isOn(k) !== on && snowBtn) snowBtn.click(); }
+    else { root.classList.toggle("no-" + k, !on); save(k, on ? "on" : "off"); }
+    paint();
+  }
+  function setTheme(name) { root.dataset.theme = name; save("theme", name); paint(); }
+  switches.forEach(s => s.addEventListener("click", () => setOn(s.dataset.set, !isOn(s.dataset.set))));
+  swatches.forEach(b => b.addEventListener("click", () => setTheme(b.dataset.themePick)));
+  if (snowBtn) {
+    snowBtn.addEventListener("click", () => setTimeout(paint, 0));
+    if (snowBtn.hidden) $$('[data-set="snow"]').forEach(s => { s.disabled = true; });
+  }
+  const reset = $("#setReset");
+  if (reset) reset.onclick = () => {
+    ["snow", "lights", "scenery", "motion"].forEach(k => setOn(k, true));
+    setTheme("violet");
+    toast("Settings reset.");
+  };
+  paint();
+})();
 
 route();
