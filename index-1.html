@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orca Client - Minecraft launcher and client</title>
+<meta name="description" content="Orca Client is a Minecraft launcher with mods, shaders, a server list and a PC scan built in.">
+<meta name="theme-color" content="#050407">
+<link rel="icon" type="image/png" href="mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=29">
+<script>document.documentElement.classList.add("js");</script>
+<script>try{var t=localStorage.getItem("orca_theme");if(t)document.documentElement.dataset.theme=t;["lights","scenery","motion"].forEach(function(k){if(localStorage.getItem("orca_"+k)==="off")document.documentElement.classList.add("no-"+k)})}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="scene" aria-hidden="true">
+  <div class="sky"></div>
+  <div class="moon"></div>
+  <div class="bg-stars"></div>
+  <svg class="ridges" viewBox="0 0 1600 520" preserveAspectRatio="none" focusable="false">
+    <path class="far" d="M0 520 V250 V250 H40 V242 H80 V250 H120 V234 H160 V218 H200 V234 H240 V218 H280 V218 H320 V234 H360 V218 H400 V234 H440 V226 H480 V210 H520 V210 H560 V218 H600 V226 H640 V210 H680 V210 H720 V210 H760 V226 H800 V234 H840 V218 H880 V234 H920 V218 H960 V210 H1000 V226 H1040 V210 H1080 V226 H1120 V242 H1160 V250 H1200 V234 H1240 V226 H1280 V210 H1320 V226 H1360 V218 H1400 V218 H1440 V226 H1480 V218 H1520 V234 H1560 V218 H1600 V520 Z"/>
+    <path class="mid" d="M0 520 V345 V361 H64 V361 H128 V377 H192 V369 H256 V353 H320 V369 H384 V381 H448 V373 H512 V373 H576 V357 H640 V373 H704 V357 H768 V373 H832 V357 H896 V373 H960 V365 H1024 V373 H1088 V381 H1152 V381 H1216 V381 H1280 V381 H1344 V381 H1408 V381 H1472 V381 H1536 V381 H1600 V520 Z"/>
+    <path class="near" d="M0 520 V425 V419 H96 V413 H192 V407 H288 V403 H384 V415 H480 V415 H576 V427 H672 V433 H768 V433 H864 V439 H960 V439 H1056 V447 H1152 V435 H1248 V423 H1344 V435 H1440 V441 H1536 V435 H1600 V520 Z"/>
+  </svg>
+  <div class="fog"></div>
+  <canvas class="snow" id="snow"></canvas>
+</div>
+
+<!-- loader -->
+<div id="loader" aria-hidden="true">
+  <div class="ld-inner">
+    <div class="ld-tile"><img src="mark.png" alt=""></div>
+    <div class="ld-bar"><i id="ldFill"></i></div>
+    <div class="ld-readout">
+      <span id="ldLabel">Loading assets</span>
+      <span id="ldPct">0%</span>
+    </div>
+  </div>
+</div>
+<script>
+/* failsafe: if app.js ever fails to load or crashes, never leave the loading screen stuck */
+setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.add("out");document.body.classList.remove("lock");setTimeout(function(){if(l.parentNode)l.parentNode.removeChild(l)},400)}},7000);
+</script>
+
+<header id="top">
+  <div class="head-in">
+    <a class="brand" href="#/">
+      <span class="mark"><img src="mark.png" alt=""></span>
+      <span class="brand-txt"><b>ORCA</b><small class="mono">CLIENT</small></span>
+    </a>
+    <nav id="nav" aria-label="Main">
+      <a href="#/" data-p="home">Home</a>
+      <a href="#/features" data-p="features">Features</a>
+      <a href="#/store" data-p="store">Store</a>
+      <a href="#/download" data-p="download">Download</a>
+      <a href="#/faq" data-p="faq">FAQ</a>
+      <a href="#/terms" data-p="terms">Terms</a>
+      <a href="#/privacy" data-p="privacy">Privacy</a>
+      <a href="#/refunds" data-p="refunds">Refunds</a>
+      <a href="#/settings" data-p="settings">Settings</a>
+    </nav>
+    <div class="head-right">
+      <a class="btn sm head-cta" href="#/download">Get Orca</a>
+      <button id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="lights" id="lights" aria-hidden="true"></div>
+
+<main id="main" tabindex="-1">
+
+<!-- HOME -->
+<section class="page" data-page="home">
+  <a class="sale-bar sale" href="#/store" hidden>
+    <span class="sb-tag" aria-hidden="true"><i></i><b data-sale-off>25%</b></span>
+    <span class="sb-copy"><b>Christmas sale</b><span>Up to <span data-sale-off>25%</span> off Orca Plus. Plans bought before Dec 27 include early access.</span></span>
+    <span class="sb-left mono" data-sale-left></span>
+    <span class="btn sm">Shop the sale</span>
+  </a>
+  <div class="hero">
+    <div class="hero-copy">
+      <h1>Launch Minecraft with mods.</h1>
+      <p class="lead">Orca is a Minecraft launcher and client in one app. Pick a version, add mods and shaders from Modrinth, and press Launch. You don't need the official launcher.</p>
+      <div class="cta">
+        <a class="btn" href="#/download">Download
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn ghost" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.3 5.4A17 17 0 0 0 15 4l-.6 1.2a15.7 15.7 0 0 0-4.8 0L9 4a17 17 0 0 0-4.3 1.4C2 9 1.2 12.5 1.6 16c1.6 1.2 3.2 2 4.7 2.5l1-1.6c-.6-.2-1.2-.5-1.8-.9l.4-.3c3 1.4 6.2 1.4 9.2 0l.4.3c-.6.4-1.2.7-1.8.9l1 1.6c1.5-.5 3.1-1.3 4.7-2.5.5-4-.8-7.5-3.1-10.6ZM8.6 14c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Zm6.8 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Z"/></svg>
+          Join Discord
+        </a>
+      </div>
+    </div>
+    <aside class="hero-meta" aria-label="Release information">
+      <div class="release-head"><span class="label" id="cdLabel">Early access opens in</span><span class="ver">v0.1.0</span></div>
+      <div class="cd" id="cd">
+        <div class="cd-cell"><b><span id="cdD">00</span></b><small>Days</small></div>
+        <div class="cd-cell"><b><span id="cdH">00</span></b><small>Hours</small></div>
+        <div class="cd-cell"><b><span id="cdM">00</span></b><small>Min</small></div>
+        <div class="cd-cell"><b><span id="cdS">00</span></b><small>Sec</small></div>
+      </div>
+      <p class="cd-note" id="cdNote"></p>
+      <p class="live" id="live"><span class="live-dot" aria-hidden="true"></span><span><b id="liveN">0</b> <span id="liveTxt">people running Orca right now</span></span></p>
+    </aside>
+    <div class="stage" id="stage">
+      <div class="frame" id="frame">
+        <div class="frame-chrome">
+          <span class="win-mark"><img src="mark.png" alt=""></span>
+          <span class="win-title">Orca Client</span>
+          <span class="win-sub mono"><span class="win-slash">/</span><span id="stageLabel">classified</span></span>
+          <span class="win-ctrls" aria-hidden="true"><i class="mn"></i><i class="mx"></i><i class="cl"></i></span>
+        </div>
+        <div class="frame-body">
+          <div class="peek big">
+            <div class="peek-ghost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="peek-msg">
+              <span class="peek-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5"/></svg></span>
+              <p class="peek-title">No sneak peeks, bubba.</p>
+              <p class="peek-sub">Go check the Discord to find those 👀</p>
+              <a class="btn sm" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Open Discord</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- release + early access -->
+  <section class="release" aria-labelledby="relTitle">
+    <div class="release-intro">
+      <p class="kicker">Release plan</p>
+      <h2 id="relTitle">Two dates. Both at 5 PM Eastern.</h2>
+      <p class="lead">Early access opens first for supporters and testers. Everyone else can download Orca four days later.</p>
+    </div>
+    <ol class="milestones">
+      <li class="ms" data-at="2026-12-23T17:00:00-05:00">
+        <span class="ms-state">Up next</span>
+        <span class="ms-date"><b>Dec 23</b><small>Wednesday · 5:00 PM ET</small></span>
+        <h3>Early access</h3>
+        <p>For people who meet one of the requirements below.</p>
+        <span class="ms-local mono"></span>
+      </li>
+      <li class="ms" data-at="2026-12-27T17:00:00-05:00">
+        <span class="ms-state">Coming</span>
+        <span class="ms-date"><b>Dec 27</b><small>Sunday · 5:00 PM ET</small></span>
+        <h3>Full release</h3>
+        <p>The download unlocks for everyone on this site.</p>
+        <span class="ms-local mono"></span>
+      </li>
+    </ol>
+    <div class="panel ways">
+      <div class="ways-head">
+        <h3>How to get early access</h3>
+        <p class="muted">Do any one of these. Then open a ticket in our Discord to get your build.</p>
+      </div>
+      <ul class="ways-list">
+        <li class="way">
+          <span class="way-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6.2M9 20h.01M17 20h.01" /></svg></span>
+          <div><h4>Buy before full release</h4><p>Any Orca Plus plan bought before Dec 27 includes early access. <a href="#/store">Open the store</a></p></div>
+        </li>
+        <li class="way">
+          <span class="way-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /></svg></span>
+          <div><h4>Donate</h4><p>Any donation to the project. Open a ticket in our Discord.</p></div>
+        </li>
+        <li class="way">
+          <span class="way-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 9l7 12 7-12-7-6Z M5 9h14 M12 3v18" /></svg></span>
+          <div><h4>Boost the Discord</h4><p>Boost our server and your role unlocks it automatically.</p></div>
+        </li>
+        <li class="way">
+          <span class="way-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7a3 3 0 0 1 6 0M8 9h8v5a4 4 0 0 1-8 0V9ZM4 10l4 1M20 10l-4 1M4 18l4-2M20 18l-4-2M12 13v5" /></svg></span>
+          <div><h4>Be a beta tester</h4><p>Apply in the Discord to test builds and report bugs.</p></div>
+        </li>
+        <li class="way">
+          <span class="way-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4M15 8l4 4-4 4M13 6l-2 12" /></svg></span>
+          <div><h4>Contribute</h4><p>Code, art, translations or anything that ships in the client.</p></div>
+        </li>
+      </ul>
+      <a class="btn sm ghost ways-cta" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Open a ticket in Discord</a>
+    </div>
+  </section>
+
+  <!-- feature rows -->
+  <article class="feat">
+    <div class="feat-txt">
+      <h2>Install mods from Modrinth</h2>
+      <p>Search Modrinth inside the client. Orca sets up Fabric, then downloads the mod and the mods it needs, and checks each file before saving it.</p>
+      <ul class="tick">
+        <li>A separate folder for each Minecraft version</li>
+        <li>Import your own .jar files</li>
+        <li>Remove a mod in one click</li>
+      </ul>
+    </div>
+    <figure class="shot">
+      <div class="shot-bar"><span class="mono">orca.client / mods</span></div>
+      <div class="shot-view"><div class="peek">
+            <div class="peek-ghost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="peek-msg">
+              <span class="peek-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5"/></svg></span>
+              <p class="peek-title">No sneak peeks, bubba.</p>
+              <p class="peek-sub">Go check the Discord to find those 👀</p>
+              
+            </div>
+          </div></div>
+    </figure>
+  </article>
+
+  <article class="feat flip">
+    <div class="feat-txt">
+      <h2>Install shaders</h2>
+      <p>Pick a pack and Orca installs Iris and Sodium for you. Press Use and it turns on the next time you launch.</p>
+      <ul class="tick">
+        <li>Complementary, BSL, Photon, Solas and more</li>
+        <li>Download counts and previews</li>
+        <li>Works with the version you picked</li>
+      </ul>
+    </div>
+    <figure class="shot">
+      <div class="shot-bar"><span class="mono">orca.client / shaders</span></div>
+      <div class="shot-view"><div class="peek">
+            <div class="peek-ghost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="peek-msg">
+              <span class="peek-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5"/></svg></span>
+              <p class="peek-title">No sneak peeks, bubba.</p>
+              <p class="peek-sub">Go check the Discord to find those 👀</p>
+              
+            </div>
+          </div></div>
+    </figure>
+  </article>
+
+  <article class="feat">
+    <div class="feat-txt">
+      <h2>Change how it looks</h2>
+      <p>Choose from seven accent colours, and set the glow, mouse parallax, transparency and a frame rate limit.</p>
+      <ul class="tick">
+        <li>Violet, Ice, Emerald, Rose, Silver, Gold or Crimson</li>
+        <li>Always on top, and it remembers where you put the window</li>
+        <li>30, 60 or 120 FPS</li>
+      </ul>
+    </div>
+    <figure class="shot">
+      <div class="shot-bar"><span class="mono">orca.client / settings</span></div>
+      <div class="shot-view"><div class="peek">
+            <div class="peek-ghost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="peek-msg">
+              <span class="peek-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5"/></svg></span>
+              <p class="peek-title">No sneak peeks, bubba.</p>
+              <p class="peek-sub">Go check the Discord to find those 👀</p>
+              
+            </div>
+          </div></div>
+    </figure>
+  </article>
+
+  <div class="closer">
+    <div class="closer-copy">
+      <p class="kicker mono"><span>Orca Client</span><i></i><span>v0.1.0</span></p>
+      <h2>Download Orca</h2>
+      <p class="closer-sub">Free early build for Windows 10 or newer. Sign in with a Java Edition account, or play offline as Player.</p>
+      <div class="cta">
+        <a class="btn" href="#/download">Get Orca Client</a>
+        <a class="btn ghost" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Join Discord</a>
+      </div>
+    </div>
+    <span class="closer-mark" aria-hidden="true"><img src="mark.png" alt=""></span>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="page" data-page="features">
+  <div class="page-head">
+    <h1>Features</h1>
+    <p class="lead left">Everything is in one window.</p>
+  </div>
+  <div class="feature-list">
+    <article class="frow">
+      <h3>Mods and shaders</h3>
+      <p>Search Modrinth, install a mod with the mods it needs, import your own files, and remove anything in a click. Each Minecraft version has its own folder.</p>
+    </article>
+    <article class="frow">
+      <h3>Launch any version</h3>
+      <p>Pick a version and how much memory to use on the Home page, then press Launch. Orca finds Java, downloads the game files and starts Minecraft. You don't need the official launcher.</p>
+    </article>
+    <article class="frow">
+      <h3>Level Rewards</h3>
+      <p>You earn experience and levels as you play, and unlock rewards for your time in game.</p>
+    </article>
+    <article class="frow">
+      <h3>Console and crash hints</h3>
+      <p>Game output shows up in the client with names, paths, IPs and tokens hidden. If the game crashes, Orca points to the likely cause. It also tracks your playtime.</p>
+    </article>
+    <article class="frow">
+      <h3>Server list</h3>
+      <p>Orca checks a built-in list of popular servers, shows how many players are online, and copies an address in one click.</p>
+    </article>
+    <article class="frow">
+      <h3>Settings</h3>
+      <p>Seven accent colours, glow, mouse parallax, transparency, a frame rate limit and always on top.</p>
+    </article>
+  </div>
+</section>
+
+<!-- STORE -->
+<section class="page" data-page="store">
+  <div class="page-head">
+    <h1>Purchase a built in Orca cheat menu.</h1>
+    <p class="lead left" id="storeLead"></p>
+  </div>
+  <div class="panel store-sale sale" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <p><b>Christmas sale is on.</b> Up to <span data-sale-off>25%</span> off, and every plan bought before Dec 27 includes early access.</p>
+    <span class="mono store-sale-left" data-sale-left></span>
+  </div>
+  <div class="panel pay">
+    <div class="pay-head">
+      <span class="pay-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6h13l-2 3h-13l2-3ZM4.5 10.5h13l2 3h-13l-2-3ZM6.5 15h13l-2 3h-13l2-3Z" fill="currentColor"/></svg></span>
+      <div>
+        <h2 class="pay-title">Crypto only. Every purchase needs a ticket.</h2>
+        <p class="muted">We take cryptocurrency only, mainly <b>Solana (SOL)</b>. Card payments come later when we add Stripe. Until then, nothing is bought on this site.</p>
+      </div>
+    </div>
+    <ol class="pay-steps">
+      <li><span class="mono">1</span><div><b>Open a ticket</b><p>Join our Discord and open a store ticket.</p></div></li>
+      <li><span class="mono">2</span><div><b>Say what you want</b><p>A plan, OrcaCoins or a donation, and the amount.</p></div></li>
+      <li><span class="mono">3</span><div><b>Pay in SOL</b><p>Store support sends the wallet address and the exact amount in your ticket.</p></div></li>
+    </ol>
+    <div class="pay-foot">
+      <p class="pay-warn">Only send crypto to an address staff give you inside your ticket. We never DM you first asking for payment.</p>
+      <a class="btn sm" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Open a ticket</a>
+    </div>
+  </div>
+  <div class="store-grid" id="storeGrid"></div>
+  <p class="muted store-note" id="storeNote"></p>
+  <h2 class="store-more">More ways to buy</h2>
+  <div class="store-extras">
+    <article class="panel extra">
+      <span class="way-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg></span>
+      <h3>OrcaCoins</h3>
+      <p class="muted">Spend them in the in-client Store on avatar decorations and profile backgrounds. Items cost 150 to 900 OC. Put your Orca username and the pack you want in your ticket. Paid in SOL at the price shown.</p>
+      <ul class="packs">
+        <li class="pack"><span class="pack-oc"><b>500</b> OC</span><span class="pack-price">$0.99</span></li>
+        <li class="pack hot"><span class="pack-oc"><b>1,200</b> OC</span><span class="pack-price">$1.99</span><span class="pack-tag">Popular</span></li>
+        <li class="pack"><span class="pack-oc"><b>3,000</b> OC</span><span class="pack-price">$3.99</span></li>
+        <li class="pack hot"><span class="pack-oc"><b>7,500</b> OC</span><span class="pack-price">$7.99</span><span class="pack-tag">Best value</span></li>
+      </ul>
+      <a class="btn sm ghost" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Buy a pack with a ticket</a>
+    </article>
+    <article class="panel extra">
+      <span class="way-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span>
+      <h3>Donations</h3>
+      <p class="donate-range"><b>$3</b><span>to</span><b>$1,000</b></p>
+      <p class="muted">Donations keep the servers running and pay for development. Any donation from $3 to $1,000 made before full release on Dec 27 includes early access. Paid in SOL.</p>
+      <a class="btn sm ghost" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Donate with a ticket</a>
+    </article>
+  </div>
+  <p class="muted store-note store-refund">Refunds are available on the 2 week and 3 month plans only. Lifetime purchases are final. <a href="#/refunds">Read the refund policy</a>.</p>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="page" data-page="download">
+  <div class="page-head">
+    <h1>Download</h1>
+    <p class="lead left">Orca Client is still in development, so this is an early build. Signing in with Microsoft is optional, and you can play offline.</p>
+  </div>
+  <div class="dl-grid">
+    <div class="panel dl">
+      <div class="dl-info">
+        <span class="os-ico"><svg viewBox="0 0 24 24"><path d="M3 5.5 11 4.4v7.1H3V5.5Zm9-1.3L21 3v8.5h-9V4.2ZM3 12.5h8v7.1l-8-1.1v-6Zm9 0h9V21l-9-1.2v-7.3Z" fill="currentColor"/></svg></span>
+        <div>
+          <h3>Windows</h3>
+          <p class="muted">Windows 10 or newer, 64-bit. Version <span id="verTxt" class="mono">0.1.0</span>.</p>
+        </div>
+      </div>
+      <a class="btn locked" id="dlBtn" role="button" tabindex="0" aria-disabled="true">Download unlocks at release</a>
+      <p class="dl-foot">Early build. Microsoft sign-in supported.</p>
+    </div>
+    <div class="panel req">
+      <h3>Requirements</h3>
+      <ul>
+        <li>Minecraft Java Edition for online play</li>
+        <li>Java is found automatically</li>
+        <li>4 GB RAM or more recommended</li>
+        <li>Internet connection for mods, shaders and updates</li>
+        <li>No official launcher needed</li>
+      </ul>
+    </div>
+  </div>
+  <p class="muted dl-question">Questions or bugs? <a href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Join our Discord</a>.</p>
+  <div class="steps-head">
+    <h2>How to install</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><span class="step-num mono">01</span><p>Download and run OrcaClient.exe. If Windows shows a warning, choose More info, then Run anyway.</p></div>
+    <div class="step"><span class="step-num mono">02</span><p>Open Orca, choose your Minecraft version and press Launch Game.</p></div>
+    <div class="step"><span class="step-num mono">03</span><p>Optional: to play online, sign in with Microsoft under Settings, then Account. Without it, Orca starts offline as Player.</p></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="page" data-page="faq">
+  <div class="page-head">
+    <h1>FAQ</h1>
+  </div>
+  <div class="faq-layout">
+    <aside class="faq-aside">
+      <h2>More questions?</h2>
+      <p class="muted">Ask on Discord. Tell us your Orca version and what happened.</p>
+      <a class="btn ghost" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Join our Discord</a>
+    </aside>
+    <div class="faq">
+      <details class="panel" open><summary>Is Orca Client free?</summary><p>Yes. Orca Client is free to download and use.</p></details>
+      <details class="panel"><summary>Do I need to own Minecraft?</summary><p>For online play, yes. You need Minecraft Java Edition and a Microsoft account that owns it. Orca doesn't replace your Minecraft account or get around ownership, but you can try it offline as Player.</p></details>
+      <details class="panel"><summary>Is it safe?</summary><p>Orca launches the game directly and keeps its files in the usual Minecraft folder. Your existing launcher profiles are left alone, and your login tokens are stored locally on your PC.</p></details>
+      <details class="panel"><summary>Will I get banned on servers?</summary><p>Each server has its own rules. Check the rules of any server before using mods or shaders on it.</p></details>
+      <details class="panel"><summary>When does it release?</summary><p>See the countdown on the Home page. If the date changes, the client and this site will show it.</p></details>
+      <details class="panel"><summary>How do I report a bug?</summary><p>Contact us using the links in the footer and include your Orca version and what happened.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- TERMS -->
+<section class="page" data-page="terms">
+  <div class="legal-layout">
+    <aside class="toc">
+      <span class="toc-title">On this page</span>
+      <div class="toc-links"></div>
+    </aside>
+    <div class="legal-main">
+      <div class="page-head">
+        <h1>Terms of Service</h1>
+        <p class="muted">Last updated: December 2026</p>
+      </div>
+      <div class="panel legal">
+        <h3>1. Acceptance</h3><p>By downloading or using Orca Client you agree to these terms. If you do not agree, do not use it.</p>
+        <h3>2. Not affiliated with Mojang</h3><p>Orca Client is an independent project. It is not made by, endorsed by or affiliated with Mojang Studios, Microsoft or Minecraft. Minecraft is a trademark of Mojang Studios.</p>
+        <h3>3. License</h3><p>You may use Orca Client for personal, non-commercial purposes. You may not resell it, redistribute modified copies, or claim it as your own.</p>
+        <h3>4. Your responsibility</h3><p>You are responsible for following the rules of any server you join and the Minecraft EULA. We are not responsible for bans or penalties from third parties.</p>
+        <h3>5. Third-party content</h3><p>Mods and shaders come from Modrinth and their authors. Each has its own license and we do not control it.</p>
+        <h3>6. No warranty</h3><p>Orca Client is provided "as is" while in development. We do not guarantee it will be error free or always available, and we are not liable for damages from its use.</p>
+        <h3>7. Accounts</h3><p>Orca Client can sign in with a Microsoft account to play online. If you choose to sign in, you must give accurate information and keep your login secure.</p>
+        <h3>8. Changes</h3><p>We may update the client, the website and these terms at any time. Continued use means you accept the changes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="page" data-page="privacy">
+  <div class="legal-layout">
+    <aside class="toc">
+      <span class="toc-title">On this page</span>
+      <div class="toc-links"></div>
+    </aside>
+    <div class="legal-main">
+      <div class="page-head">
+        <h1>Privacy Policy</h1>
+        <p class="muted">Last updated: December 2026</p>
+      </div>
+      <div class="panel legal">
+        <h3>What we collect</h3><p>Orca does not require you to sign in. If you choose to sign in with Microsoft or link Discord, those tokens and your account name are stored locally on your computer so Orca can launch the game online and show your profile. The client contacts our update server to fetch updates, announcements and the release time.</p>
+        <h3>What stays on your PC</h3><p>Your settings, picks and installed files are stored locally on your computer.</p>
+        <h3>Console redaction</h3><p>The in-client console hides usernames, file paths, IP addresses, emails, IDs and tokens before showing lines.</p>
+        <h3>Third parties</h3><p>The client talks to Modrinth, Mojang, Fabric and Microsoft services to list and download content and to sign in. Their privacy policies apply to those requests.</p>
+        <h3>Contact</h3><p>For questions about privacy, use the contact links in the footer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFUNDS -->
+<section class="page" data-page="refunds">
+  <div class="legal-layout">
+    <aside class="toc">
+      <span class="toc-title">On this page</span>
+      <div class="toc-links"></div>
+    </aside>
+    <div class="legal-main">
+      <div class="page-head">
+        <h1>Refund Policy</h1>
+        <p class="muted">Last updated: December 2026</p>
+      </div>
+      <div class="panel legal">
+        <h3>1. Eligible purchases</h3><p>Refunds are available for the 2 week and 3 month Orca Plus purchase options.</p>
+        <h3>2. Purchases that are not refundable</h3><p>Refunds are not available for the Lifetime purchase option. Lifetime purchases are final.</p>
+        <h3>3. How to request a refund</h3><p>Contact us on our Discord and tell us which plan you bought and the details of your order. We will review your request and reply there.</p>
+        <h3>4. Refund method</h3><p>Approved refunds go back to the payment method used for the purchase. How long it takes to appear depends on your payment provider.</p>
+        <h3>5. Access after a refund</h3><p>When a purchase is refunded, your access to Orca Plus from that purchase ends.</p>
+        <h3>6. Changes</h3><p>We may update this policy at any time. The policy shown on this page when you buy is the one that applies to your purchase.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" data-page="settings">
+  <div class="page-head">
+    <h1>Site settings</h1>
+    <p class="lead left">Change how this website looks. Your choices are saved in this browser.</p>
+  </div>
+  <div class="panel settings">
+    <div class="set-row stack">
+      <div><h3>Theme colour</h3><p>Used across the whole site.</p></div>
+      <div class="swatches">
+        <button type="button" class="swatch" data-theme-pick="violet" style="--sw:#9B80F5" aria-pressed="false"><i></i>Violet</button>
+        <button type="button" class="swatch" data-theme-pick="ice" style="--sw:#56B4F5" aria-pressed="false"><i></i>Ice</button>
+        <button type="button" class="swatch" data-theme-pick="emerald" style="--sw:#34D399" aria-pressed="false"><i></i>Emerald</button>
+        <button type="button" class="swatch" data-theme-pick="rose" style="--sw:#FB6F9C" aria-pressed="false"><i></i>Rose</button>
+        <button type="button" class="swatch" data-theme-pick="silver" style="--sw:#C8CBD8" aria-pressed="false"><i></i>Silver</button>
+        <button type="button" class="swatch" data-theme-pick="gold" style="--sw:#E5AE45" aria-pressed="false"><i></i>Gold</button>
+        <button type="button" class="swatch" data-theme-pick="crimson" style="--sw:#E5484D" aria-pressed="false"><i></i>Crimson</button>
+      </div>
+    </div>
+    <div class="set-row">
+      <div><h3>Snow</h3><p>Falling snow in the background.</p></div>
+      <button type="button" class="switch" role="switch" data-set="snow" aria-checked="true" aria-label="Snow"><i></i></button>
+    </div>
+    <div class="set-row">
+      <div><h3>Christmas lights</h3><p>The string of lights under the menu.</p></div>
+      <button type="button" class="switch" role="switch" data-set="lights" aria-checked="true" aria-label="Christmas lights"><i></i></button>
+    </div>
+    <div class="set-row">
+      <div><h3>Mountains</h3><p>The landscape along the bottom of the screen.</p></div>
+      <button type="button" class="switch" role="switch" data-set="scenery" aria-checked="true" aria-label="Mountains"><i></i></button>
+    </div>
+    <div class="set-row">
+      <div><h3>Animations</h3><p>Twinkling, glowing and fading effects.</p></div>
+      <button type="button" class="switch" role="switch" data-set="motion" aria-checked="true" aria-label="Animations"><i></i></button>
+    </div>
+    <div class="set-row">
+      <div><h3>Reset</h3><p>Go back to the default look.</p></div>
+      <button type="button" class="btn ghost sm" id="setReset">Reset settings</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#/"><span class="mark"><img src="mark.png" alt=""></span><span class="brand-txt"><b>ORCA</b><small class="mono">CLIENT</small></span></a>
+        <p class="muted">Not affiliated with Mojang or Microsoft.</p>
+        <p class="muted foot-holiday">Happy holidays from all of us at Orca.</p>
+      </div>
+      <div class="foot-col">
+        <h4 class="mono">Product</h4>
+        <a href="#/">Home</a>
+        <a href="#/features">Features</a>
+        <a href="#/store">Store</a>
+        <a href="#/download">Download</a>
+      </div>
+      <div class="foot-col">
+        <h4 class="mono">Support</h4>
+        <a href="#/faq">FAQ</a>
+        <a href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Discord</a>
+      </div>
+      <div class="foot-col">
+        <h4 class="mono">Legal</h4>
+        <a href="#/terms">Terms</a>
+        <a href="#/privacy">Privacy</a>
+        <a href="#/refunds">Refunds</a>
+      </div>
+    </div>
+    <div class="foot-bottom mono">
+      <span>© <span class="year"></span> Orca Client</span>
+      <span>Minecraft Java Edition, Windows 10+</span>
+      <button type="button" class="snow-btn" id="snowBtn" aria-pressed="true">Snow: on</button>
+    </div>
+  </div>
+</footer>
+
+<dialog class="agree" id="agree" aria-labelledby="agreeTitle">
+  <div class="agree-card">
+    <img class="agree-mark" src="mark.png" alt="">
+    <h2 id="agreeTitle">Before you continue</h2>
+    <p class="muted">Orca Client is in early access. By using this site you agree to our <a href="#/terms" data-read="terms">Terms of Service</a> and <a href="#/privacy" data-read="privacy">Privacy Policy</a>.</p>
+    <label class="agree-check"><input type="checkbox" id="agreeBox" autofocus><span>I have read and agree to the Terms of Service and Privacy Policy</span></label>
+    <div class="agree-actions">
+      <button type="button" class="btn ghost" id="agreeLeave">Leave site</button>
+      <button type="button" class="btn" id="agreeOk" disabled>Agree and continue</button>
+    </div>
+  </div>
+  <div class="agree-dock">
+    <p>Reading the <span id="agreeDoc">Terms of Service</span>. Agree when you're done.</p>
+    <button type="button" class="btn ghost sm" id="agreeBack">Back</button>
+    <button type="button" class="btn sm" id="agreeDockOk">Agree and continue</button>
+  </div>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="app.js?v=16"></script>
+</body>
+</html>

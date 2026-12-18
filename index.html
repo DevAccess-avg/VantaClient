@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=29">
 <script>document.documentElement.classList.add("js");</script>
 <script>try{var t=localStorage.getItem("orca_theme");if(t)document.documentElement.dataset.theme=t;["lights","scenery","motion"].forEach(function(k){if(localStorage.getItem("orca_"+k)==="off")document.documentElement.classList.add("no-"+k)})}catch(e){}</script>
 </head>
@@ -75,9 +75,14 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
 
 <!-- HOME -->
 <section class="page" data-page="home">
+  <a class="sale-bar sale" href="#/store" hidden>
+    <span class="sb-tag" aria-hidden="true"><i></i><b data-sale-off>25%</b></span>
+    <span class="sb-copy"><b>Christmas sale</b><span>Up to <span data-sale-off>25%</span> off Orca Plus. Plans bought before Dec 27 include early access.</span></span>
+    <span class="sb-left mono" data-sale-left></span>
+    <span class="btn sm">Shop the sale</span>
+  </a>
   <div class="hero">
     <div class="hero-copy">
-      <p class="holiday"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5M3 10.2l3.7 1-1 3.7M21 10.2l-3.7 1 1 3.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Merry Christmas from the Orca team</p>
       <h1>Launch Minecraft with mods.</h1>
       <p class="lead">Orca is a Minecraft launcher and client in one app. Pick a version, add mods and shaders from Modrinth, and press Launch. You don't need the official launcher.</p>
       <div class="cta">
@@ -91,7 +96,7 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
       </div>
     </div>
     <aside class="hero-meta" aria-label="Release information">
-      <div class="release-head"><span class="label">Next release</span><span class="ver">v0.1.0</span></div>
+      <div class="release-head"><span class="label" id="cdLabel">Early access opens in</span><span class="ver">v0.1.0</span></div>
       <div class="cd" id="cd">
         <div class="cd-cell"><b><span id="cdD">00</span></b><small>Days</small></div>
         <div class="cd-cell"><b><span id="cdH">00</span></b><small>Hours</small></div>
@@ -99,31 +104,85 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
         <div class="cd-cell"><b><span id="cdS">00</span></b><small>Sec</small></div>
       </div>
       <p class="cd-note" id="cdNote"></p>
+      <p class="live" id="live"><span class="live-dot" aria-hidden="true"></span><span><b id="liveN">0</b> <span id="liveTxt">people running Orca right now</span></span></p>
     </aside>
     <div class="stage" id="stage">
       <div class="frame" id="frame">
         <div class="frame-chrome">
           <span class="win-mark"><img src="mark.png" alt=""></span>
           <span class="win-title">Orca Client</span>
-          <span class="win-sub mono"><span class="win-slash">/</span><span id="stageLabel">home</span></span>
+          <span class="win-sub mono"><span class="win-slash">/</span><span id="stageLabel">classified</span></span>
           <span class="win-ctrls" aria-hidden="true"><i class="mn"></i><i class="mx"></i><i class="cl"></i></span>
         </div>
         <div class="frame-body">
-          <img class="on" src="shot-home.png" alt="Orca home screen">
-          <img src="shot-mods.png" alt="Mod library">
-          <img src="shot-shaders.png" alt="Shader library">
-          <img src="shot-settings.png" alt="Settings">
+          <div class="peek big">
+            <div class="peek-ghost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="peek-msg">
+              <span class="peek-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5"/></svg></span>
+              <p class="peek-title">No sneak peeks, bubba.</p>
+              <p class="peek-sub">Go check the Discord to find those 👀</p>
+              <a class="btn sm" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Open Discord</a>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="tabs" id="tabs">
-        <button class="on" type="button">Home</button>
-        <button type="button">Mods</button>
-        <button type="button">Shaders</button>
-        <button type="button">Settings</button>
       </div>
     </div>
   </div>
 
+
+  <!-- release + early access -->
+  <section class="release" aria-labelledby="relTitle">
+    <div class="release-intro">
+      <p class="kicker">Release plan</p>
+      <h2 id="relTitle">Two dates. Both at 5 PM Eastern.</h2>
+      <p class="lead">Early access opens first for supporters and testers. Everyone else can download Orca four days later.</p>
+    </div>
+    <ol class="milestones">
+      <li class="ms" data-at="2026-12-23T17:00:00-05:00">
+        <span class="ms-state">Up next</span>
+        <span class="ms-date"><b>Dec 23</b><small>Wednesday · 5:00 PM ET</small></span>
+        <h3>Early access</h3>
+        <p>For people who meet one of the requirements below.</p>
+        <span class="ms-local mono"></span>
+      </li>
+      <li class="ms" data-at="2026-12-27T17:00:00-05:00">
+        <span class="ms-state">Coming</span>
+        <span class="ms-date"><b>Dec 27</b><small>Sunday · 5:00 PM ET</small></span>
+        <h3>Full release</h3>
+        <p>The download unlocks for everyone on this site.</p>
+        <span class="ms-local mono"></span>
+      </li>
+    </ol>
+    <div class="panel ways">
+      <div class="ways-head">
+        <h3>How to get early access</h3>
+        <p class="muted">Do any one of these. Then open a ticket in our Discord to get your build.</p>
+      </div>
+      <ul class="ways-list">
+        <li class="way">
+          <span class="way-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6.2M9 20h.01M17 20h.01" /></svg></span>
+          <div><h4>Buy before full release</h4><p>Any Orca Plus plan bought before Dec 27 includes early access. <a href="#/store">Open the store</a></p></div>
+        </li>
+        <li class="way">
+          <span class="way-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /></svg></span>
+          <div><h4>Donate</h4><p>Any donation to the project. Open a ticket in our Discord.</p></div>
+        </li>
+        <li class="way">
+          <span class="way-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 9l7 12 7-12-7-6Z M5 9h14 M12 3v18" /></svg></span>
+          <div><h4>Boost the Discord</h4><p>Boost our server and your role unlocks it automatically.</p></div>
+        </li>
+        <li class="way">
+          <span class="way-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7a3 3 0 0 1 6 0M8 9h8v5a4 4 0 0 1-8 0V9ZM4 10l4 1M20 10l-4 1M4 18l4-2M20 18l-4-2M12 13v5" /></svg></span>
+          <div><h4>Be a beta tester</h4><p>Apply in the Discord to test builds and report bugs.</p></div>
+        </li>
+        <li class="way">
+          <span class="way-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4M15 8l4 4-4 4M13 6l-2 12" /></svg></span>
+          <div><h4>Contribute</h4><p>Code, art, translations or anything that ships in the client.</p></div>
+        </li>
+      </ul>
+      <a class="btn sm ghost ways-cta" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Open a ticket in Discord</a>
+    </div>
+  </section>
 
   <!-- feature rows -->
   <article class="feat">
@@ -138,7 +197,15 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
     </div>
     <figure class="shot">
       <div class="shot-bar"><span class="mono">orca.client / mods</span></div>
-      <div class="shot-view"><img src="shot-mods.png" alt="Mod library" loading="lazy"></div>
+      <div class="shot-view"><div class="peek">
+            <div class="peek-ghost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="peek-msg">
+              <span class="peek-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5"/></svg></span>
+              <p class="peek-title">No sneak peeks, bubba.</p>
+              <p class="peek-sub">Go check the Discord to find those 👀</p>
+              
+            </div>
+          </div></div>
     </figure>
   </article>
 
@@ -154,7 +221,15 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
     </div>
     <figure class="shot">
       <div class="shot-bar"><span class="mono">orca.client / shaders</span></div>
-      <div class="shot-view"><img src="shot-shaders.png" alt="Shader library" loading="lazy"></div>
+      <div class="shot-view"><div class="peek">
+            <div class="peek-ghost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="peek-msg">
+              <span class="peek-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5"/></svg></span>
+              <p class="peek-title">No sneak peeks, bubba.</p>
+              <p class="peek-sub">Go check the Discord to find those 👀</p>
+              
+            </div>
+          </div></div>
     </figure>
   </article>
 
@@ -170,7 +245,15 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
     </div>
     <figure class="shot">
       <div class="shot-bar"><span class="mono">orca.client / settings</span></div>
-      <div class="shot-view"><img src="shot-settings.png" alt="Settings" loading="lazy"></div>
+      <div class="shot-view"><div class="peek">
+            <div class="peek-ghost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="peek-msg">
+              <span class="peek-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5"/></svg></span>
+              <p class="peek-title">No sneak peeks, bubba.</p>
+              <p class="peek-sub">Go check the Discord to find those 👀</p>
+              
+            </div>
+          </div></div>
     </figure>
   </article>
 
@@ -228,9 +311,53 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
     <h1>Purchase a built in Orca cheat menu.</h1>
     <p class="lead left" id="storeLead"></p>
   </div>
-  <p class="panel store-ticket">For now to purchase please make a ticket in the discord and wait for store support. <a class="btn sm" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Open Discord</a></p>
+  <div class="panel store-sale sale" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <p><b>Christmas sale is on.</b> Up to <span data-sale-off>25%</span> off, and every plan bought before Dec 27 includes early access.</p>
+    <span class="mono store-sale-left" data-sale-left></span>
+  </div>
+  <div class="panel pay">
+    <div class="pay-head">
+      <span class="pay-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6h13l-2 3h-13l2-3ZM4.5 10.5h13l2 3h-13l-2-3ZM6.5 15h13l-2 3h-13l2-3Z" fill="currentColor"/></svg></span>
+      <div>
+        <h2 class="pay-title">Crypto only. Every purchase needs a ticket.</h2>
+        <p class="muted">We take cryptocurrency only, mainly <b>Solana (SOL)</b>. Card payments come later when we add Stripe. Until then, nothing is bought on this site.</p>
+      </div>
+    </div>
+    <ol class="pay-steps">
+      <li><span class="mono">1</span><div><b>Open a ticket</b><p>Join our Discord and open a store ticket.</p></div></li>
+      <li><span class="mono">2</span><div><b>Say what you want</b><p>A plan, OrcaCoins or a donation, and the amount.</p></div></li>
+      <li><span class="mono">3</span><div><b>Pay in SOL</b><p>Store support sends the wallet address and the exact amount in your ticket.</p></div></li>
+    </ol>
+    <div class="pay-foot">
+      <p class="pay-warn">Only send crypto to an address staff give you inside your ticket. We never DM you first asking for payment.</p>
+      <a class="btn sm" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Open a ticket</a>
+    </div>
+  </div>
   <div class="store-grid" id="storeGrid"></div>
   <p class="muted store-note" id="storeNote"></p>
+  <h2 class="store-more">More ways to buy</h2>
+  <div class="store-extras">
+    <article class="panel extra">
+      <span class="way-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg></span>
+      <h3>OrcaCoins</h3>
+      <p class="muted">Spend them in the in-client Store on avatar decorations and profile backgrounds. Items cost 150 to 900 OC. Put your Orca username and the pack you want in your ticket. Paid in SOL at the price shown.</p>
+      <ul class="packs">
+        <li class="pack"><span class="pack-oc"><b>500</b> OC</span><span class="pack-price">$0.99</span></li>
+        <li class="pack hot"><span class="pack-oc"><b>1,200</b> OC</span><span class="pack-price">$1.99</span><span class="pack-tag">Popular</span></li>
+        <li class="pack"><span class="pack-oc"><b>3,000</b> OC</span><span class="pack-price">$3.99</span></li>
+        <li class="pack hot"><span class="pack-oc"><b>7,500</b> OC</span><span class="pack-price">$7.99</span><span class="pack-tag">Best value</span></li>
+      </ul>
+      <a class="btn sm ghost" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Buy a pack with a ticket</a>
+    </article>
+    <article class="panel extra">
+      <span class="way-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span>
+      <h3>Donations</h3>
+      <p class="donate-range"><b>$3</b><span>to</span><b>$1,000</b></p>
+      <p class="muted">Donations keep the servers running and pay for development. Any donation from $3 to $1,000 made before full release on Dec 27 includes early access. Paid in SOL.</p>
+      <a class="btn sm ghost" href="https://discord.gg/Mg99CzgVUQ" target="_blank" rel="noopener">Donate with a ticket</a>
+    </article>
+  </div>
   <p class="muted store-note store-refund">Refunds are available on the 2 week and 3 month plans only. Lifetime purchases are final. <a href="#/refunds">Read the refund policy</a>.</p>
 </section>
 
@@ -448,6 +575,23 @@ setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.
   </div>
 </footer>
 
+<dialog class="agree" id="agree" aria-labelledby="agreeTitle">
+  <div class="agree-card">
+    <img class="agree-mark" src="mark.png" alt="">
+    <h2 id="agreeTitle">Before you continue</h2>
+    <p class="muted">Orca Client is in early access. By using this site you agree to our <a href="#/terms" data-read="terms">Terms of Service</a> and <a href="#/privacy" data-read="privacy">Privacy Policy</a>.</p>
+    <label class="agree-check"><input type="checkbox" id="agreeBox" autofocus><span>I have read and agree to the Terms of Service and Privacy Policy</span></label>
+    <div class="agree-actions">
+      <button type="button" class="btn ghost" id="agreeLeave">Leave site</button>
+      <button type="button" class="btn" id="agreeOk" disabled>Agree and continue</button>
+    </div>
+  </div>
+  <div class="agree-dock">
+    <p>Reading the <span id="agreeDoc">Terms of Service</span>. Agree when you're done.</p>
+    <button type="button" class="btn ghost sm" id="agreeBack">Back</button>
+    <button type="button" class="btn sm" id="agreeDockOk">Agree and continue</button>
+  </div>
+</dialog>
 <div id="toast" role="status"></div>
 <script src="app.js?v=16"></script>
 </body>

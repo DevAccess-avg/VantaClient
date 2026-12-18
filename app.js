@@ -1,7 +1,10 @@
 /* ===== EDIT THESE ===== */
-const RELEASE_DATE = "2026-12-19T17:02:00-05:00";   // Sat Dec 19, 2026 5:02 PM Eastern (same moment for everyone, shown in each visitor's own time)
+const EARLY_ACCESS = "2026-12-23T17:00:00-05:00";   // Wed Dec 23, 2026 5:00 PM Eastern: early access opens
+const RELEASE_DATE = "2026-12-27T17:00:00-05:00";   // Sun Dec 27, 2026 5:00 PM Eastern: full release, public download unlocks
+const SALE_ENDS    = "2027-01-01T00:00:00-05:00";   // Christmas sale banners hide after this moment
 const DOWNLOAD_URL = "OrcaClient.exe";   // file the Download button saves
 const VERSION      = "0.1.0";
+const DISCORD_URL  = "https://discord.gg/Mg99CzgVUQ";   // every store purchase goes through a ticket here until Stripe is added
 
 /* ===== STORE: edit everything here ===== */
 const STORE_ITEM  = "Orca Plus";                 // the name of what people are buying
@@ -52,6 +55,7 @@ function toast(msg) {
     L.classList.add("out"); document.body.classList.remove("lock");
     try { sessionStorage.setItem("orca_seen", "1"); } catch (e) {}
     setTimeout(() => { if (L.parentNode) L.parentNode.removeChild(L); }, 60);
+    setTimeout(showAgree, 320);
   }
   function step() {
     const k = Math.min(1, (Date.now() - t0) / dur), e = k * k * (3 - 2 * k);
@@ -125,15 +129,37 @@ addEventListener("hashchange", route);
 
 /* ---------- countdown ---------- */
 function tickCD() {
-  const rem = new Date(RELEASE_DATE) - Date.now();
-  const note = $("#cdNote");
+  const early = Date.now() < new Date(EARLY_ACCESS).getTime();
+  const target = early ? EARLY_ACCESS : RELEASE_DATE;
+  const rem = new Date(target) - Date.now();
+  const note = $("#cdNote"), label = $("#cdLabel");
   if (isNaN(rem)) return;
+  if (label) label.textContent = early ? "Early access opens in" : rem > 0 ? "Full release in" : "Orca is out";
+  $$(".ms").forEach(m => {
+    const at = new Date(m.dataset.at).getTime(), done = Date.now() >= at;
+    m.classList.toggle("done", done);
+    m.classList.toggle("next", !done && m.dataset.at === target);
+    const st = $(".ms-state", m); if (st) st.textContent = done ? "Live" : m.dataset.at === target ? "Up next" : "Coming";
+    const lt = $(".ms-local", m); if (lt) lt.textContent = new Date(at).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " your time";
+  });
   const t = Math.max(0, Math.floor(rem / 1000));
   const v = [Math.floor(t / 86400), Math.floor(t % 86400 / 3600), Math.floor(t % 3600 / 60), t % 60];
   ["D", "H", "M", "S"].forEach((k, i) => { const el = $("#cd" + k); if (el) el.textContent = String(v[i]).padStart(2, "0"); });
   if (note) note.textContent = rem <= 0 ? "It's out now." :
-    "Releases " + new Date(RELEASE_DATE).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) + " (your time)";
+    (early ? "Early access" : "Full release") + " · " + new Date(target).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) + " your time";
+  tickSale();
   updateDl();
+}
+/* ---------- Christmas sale ---------- */
+const SALE_OFF = Math.max(0, ...STORE_PLANS.filter(p => p.oldPrice > p.price).map(p => Math.round((1 - p.price / p.oldPrice) * 100)));
+$$("[data-sale-off]").forEach(el => el.textContent = SALE_OFF + "%");
+function tickSale() {
+  const rem = new Date(SALE_ENDS) - Date.now();
+  const on = rem > 0 && SALE_OFF > 0;
+  $$(".sale").forEach(el => el.hidden = !on);
+  if (!on) return;
+  const t = Math.floor(rem / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60);
+  $$("[data-sale-left]").forEach(el => el.textContent = d > 0 ? d + "d " + h + "h left" : h + "h " + String(m).padStart(2, "0") + "m left");
 }
 setInterval(tickCD, 1000); tickCD();
 
@@ -223,10 +249,7 @@ function checkStorePricing() {
     const buy = mk("a", "btn" + (plan.best ? "" : " ghost"), "Buy " + plan.length.toLowerCase());
     buy.setAttribute("role", "button");
     if (plan.url) { buy.href = plan.url; buy.target = "_blank"; buy.rel = "noopener"; }
-    else {
-      buy.href = "#/store";
-      buy.addEventListener("click", e => { e.preventDefault(); toast("To purchase, make a ticket in our Discord."); });
-    }
+    else { buy.href = DISCORD_URL; buy.target = "_blank"; buy.rel = "noopener"; buy.title = "Opens our Discord. Make a ticket to buy."; }
     card.appendChild(buy);
     grid.appendChild(card);
   });
@@ -356,21 +379,6 @@ function checkStorePricing() {
   build();
 })();
 
-/* ---------- hero screenshots: tabs ---------- */
-(function stage() { try {
-  const st = $("#stage"), fr = $("#frame"), imgs = $$(".frame-body img", fr), tabs = $$("#tabs button");
-  const label = $("#stageLabel");
-  const names = ["home", "mods", "shaders", "settings"];
-  if (!st || !fr) return;
-  const show = n => {
-    imgs.forEach((m, k) => m.classList.toggle("on", k === n));
-    tabs.forEach((b, k) => b.classList.toggle("on", k === n));
-    if (label) label.textContent = names[n] || names[0];
-  };
-  tabs.forEach((b, k) => b.onclick = () => show(k));
-  show(0);
-  } catch (e) { console.warn("stage disabled", e); }
-})();
 
 /* ---------- reveal feature blocks as they enter the viewport ---------- */
 (function reveal() {
@@ -428,3 +436,59 @@ addEventListener("scroll", () => {
 })();
 
 route();
+/* ---------- ToS + Privacy agreement: once per visit (survives refresh, asks again in a new tab or visit) ---------- */
+function showAgree() {
+  const dlg = $("#agree");
+  let agreed = false;
+  try { agreed = sessionStorage.getItem("orca_agreed") === "1"; } catch (e) {}
+  if (!dlg || agreed || dlg.open || typeof dlg.showModal !== "function") return;
+  const box = $("#agreeBox"), ok = $("#agreeOk");
+  let back = location.hash;
+  box.checked = false; ok.disabled = true;
+  box.onchange = () => ok.disabled = !box.checked;
+  const lockOn = on => document.body.classList.toggle("lock", on);
+  const open = () => { dlg.classList.remove("docked", "closing"); if (dlg.open) dlg.close(); dlg.showModal(); lockOn(true); };
+  const finish = () => {
+    try { sessionStorage.setItem("orca_agreed", "1"); } catch (e) {}
+    dlg.classList.add("closing"); lockOn(false);
+    setTimeout(() => { dlg.close(); dlg.classList.remove("closing", "docked"); }, REDUCED ? 0 : 220);
+  };
+  dlg.addEventListener("cancel", e => e.preventDefault());   // Esc can't skip it
+  ok.onclick = finish;
+  $("#agreeDockOk").onclick = finish;
+  $("#agreeLeave").onclick = () => { location.href = "about:blank"; };
+  $("#agreeBack").onclick = () => { location.hash = back || "#/home"; open(); };
+  $$("[data-read]", dlg).forEach(a => a.onclick = e => {
+    e.preventDefault();
+    back = location.hash;
+    $("#agreeDoc").textContent = a.dataset.read === "terms" ? "Terms of Service" : "Privacy Policy";
+    dlg.close(); dlg.classList.add("docked"); dlg.show(); lockOn(false);   // docked bar, page readable behind it
+    location.hash = "#/" + a.dataset.read;
+  });
+  open();
+}
+
+/* ---------- people running the client (fixed daily schedule, Eastern time) ---------- */
+const LIVE_SCHEDULE = [   // [hour, minute, count] from that time until the next row; wraps past midnight
+  [7, 54, 1], [8, 0, 2], [9, 40, 1], [10, 44, 0], [15, 0, 1], [17, 0, 0], [20, 0, 2], [22, 0, 1], [22, 34, 0],
+];
+function liveCount(h, m) {
+  const t = h * 60 + m;
+  let n = LIVE_SCHEDULE[LIVE_SCHEDULE.length - 1][2];
+  for (const [hh, mm, c] of LIVE_SCHEDULE) if (t >= hh * 60 + mm) n = c;
+  return n;
+}
+function easternHM() {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date());
+  const get = k => +parts.find(p => p.type === k).value;
+  return [get("hour") % 24, get("minute")];
+}
+function tickLive() {
+  const el = $("#live"); if (!el) return;
+  let n = 0;
+  try { n = liveCount(...easternHM()); } catch (e) {}
+  $("#liveN").textContent = n;
+  $("#liveTxt").textContent = (n === 1 ? "person" : "people") + " running Orca right now";
+  el.classList.toggle("on", n > 0);
+}
+tickLive(); setInterval(tickLive, 30000);
